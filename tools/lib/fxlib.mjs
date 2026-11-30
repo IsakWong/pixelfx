@@ -50,12 +50,14 @@ export async function loadEffect(id, dir = FX_DIR) {
 /**
  * Render an effect's frames. Returns { w, h, fps, n, frames: [{ t, color: RGBA over the backdrop,
  * clear: RGBA on transparency }] }. opts: { fps, seed, bg, margin, edgeFade, options (passed to the effect) }.
+ * At the effect's own fps, meta.frameTicks gives the number of ticks to hold each authored frame.
  * edgeFade: false keeps the glow at the canvas edge (exports for engines that show the full frame).
  */
 export function renderFrames(fx, opts = {}) {
   const { meta } = fx, [W, H] = meta.size, [OX, OY] = meta.origin, m = opts.margin ?? 0;
   const w = W + m * 2, h = H + m * 2, fps = opts.fps ?? meta.fps;
-  const n = Math.max(1, Math.round(meta.duration * fps) + (meta.loop ? 0 : 1));
+  const frameTicks = fps === meta.fps ? meta.frameTicks : undefined;
+  const n = frameTicks?.length ?? Math.max(1, Math.round(meta.duration * fps) + (meta.loop ? 0 : 1));
   const shown = createFrame(w, h, -m, -m), bare = createFrame(w, h, -m, -m);
   const bgKind = opts.bg ?? meta.bg;
   const bg = bgKind === "none" ? null : backdrop(bgKind, w, h, OY + m);
@@ -63,8 +65,9 @@ export function renderFrames(fx, opts = {}) {
   const actor = meta.actor && opts.actor !== false ? inst.options.actor ?? stockActor() : null;
   const fade = opts.edgeFade !== false && m === 0 && !isScreen(meta);
   const frames = [];
+  let tick = 0;
   for (let i = 0; i < n; i++) {
-    if (i > 0) inst.update(1 / fps);
+    if (i > 0) inst.update((frameTicks?.[i - 1] ?? 1) / fps);
     // `shown` has the backdrop and the stand-in actor; `bare` is the effect alone, for sprite sheets
     clearFrame(shown);
     clearFrame(bare);
@@ -74,14 +77,15 @@ export function renderFrames(fx, opts = {}) {
     inst.draw(shown, "front");
     if (fade) (edgeFade(bare), edgeFade(shown));
     frames.push({
-      t: i / fps,
+      t: tick / fps,
       color: composite(shown, new Uint8ClampedArray(w * h * 4), bg),
       clear: composite(bare, new Uint8ClampedArray(w * h * 4), null),
       raw: bare.color.slice(),
       light: bare.light.slice(),
     });
+    tick += frameTicks?.[i] ?? 1;
   }
-  return { w, h, fps, n, frames, margin: m };
+  return { w, h, fps, n, frames, margin: m, ...(frameTicks ? { frameTicks } : {}) };
 }
 
 /**
@@ -179,15 +183,15 @@ export function parseFps(v, fallback) {
 }
 
 /**
- * Whole-millisecond durations for `n` frames at `fps`, using cumulative rounding so the total is as close to
- * n/fps as integer milliseconds allow. A flat `round(1000/fps)` drifts: 60 fps becomes 17 ms every frame,
- * i.e. 58.8 fps. Here it alternates 17/17/16 and averages 16.667 ms.
+ * Convert frame holds (one tick each by default) to whole milliseconds, rounding cumulative
+ * time so the last frame lands on the authored end time. This avoids drift at rates like 60 fps.
  */
-export function frameDurations(n, fps) {
+export function frameDurations(n, fps, frameTicks) {
   const out = new Array(n);
-  let prev = 0;
+  let prev = 0, tick = 0;
   for (let i = 1; i <= n; i++) {
-    const end = Math.round((i * 1000) / fps);
+    tick += frameTicks?.[i - 1] ?? 1;
+    const end = Math.round((tick * 1000) / fps);
     out[i - 1] = Math.max(1, end - prev);
     prev = end;
   }
@@ -248,7 +252,9 @@ export function contactSheet(fx, r, { max = 16, width = 1600, title, zoom } = {}
   const rows = Math.ceil(idx.length / cols), head = 30;
   const img = canvas(pad + cols * (cw + pad), head + rows * (ch + label + pad) + pad);
   const m = fx.meta;
-  img.text(title ?? `${fx.id}  ${m.size[0]}x${m.size[1]}  ${m.duration}S  ${frames.length}F @${fps}  ${m.loop ? "LOOP" : "ONE-SHOT"}`, pad, 8, 3);
+  const seconds = r.frameTicks ? +(r.frameTicks.reduce((a, b) => a + b, 0) / fps).toFixed(3) : m.duration;
+  const timing = r.frameTicks?.some(ticks => ticks > 1) ? "HELD" : "@" + fps;
+  img.text(title ?? `${fx.id}  ${m.size[0]}x${m.size[1]}  ${seconds}S  ${frames.length}F ${timing}  ${m.loop ? "LOOP" : "ONE-SHOT"}`, pad, 8, 3);
   idx.forEach((fi, j) => {
     const x = pad + (j % cols) * (cw + pad), y = head + Math.floor(j / cols) * (ch + label + pad);
     img.text(`${fi}  ${frames[fi].t.toFixed(2)}`, x, y, 2, [140, 134, 160]);
@@ -261,7 +267,7 @@ export function contactSheet(fx, r, { max = 16, width = 1600, title, zoom } = {}
  *  `scale` rescales every frame (1 = native, 1.5 = 150%); the JSON reports the scaled sizes. */
 export function spriteSheet(fx, r, name, { scale = 1 } = {}) {
   const { w, h, frames, fps } = r, n = frames.length;
-  const durations = frameDurations(n, fps);
+  const durations = frameDurations(n, fps, r.frameTicks);
   const fw = Math.max(1, Math.round(w * scale)), fh = Math.max(1, Math.round(h * scale));
   const cols = Math.min(n, Math.max(1, Math.ceil(Math.sqrt((n * fh) / fw)))), rows = Math.ceil(n / cols);
   const img = canvas(cols * fw, rows * fh, [0, 0, 0, 0]);
@@ -301,7 +307,7 @@ export function exportAseprite(fx, r, { file, studio = process.env.PIXEL_FORGE_R
       writeFileSync(p, c.png());
       return p;
     });
-    const durations = frameDurations(frames.length, fps);
+    const durations = frameDurations(frames.length, fps, r.frameTicks);
     const repeats = m.loop ? 0 : 1;
     // unity:pivot takes the slice's center; a 2x2 rect centers on (px, py).
     const px = Math.min(fw - 1, Math.max(0, Math.round(m.origin[0] * scale)));
@@ -331,13 +337,34 @@ export function writeVideo(file, r, k, { loops = 1 } = {}) {
   const { w, h, frames, fps } = r, W = Math.max(1, Math.round(w * k)), H = Math.max(1, Math.round(h * k));
   const evenW = W + (W % 2), evenH = H + (H % 2), mp4 = file.endsWith(".mp4");
   const parts = [];
-  for (let l = 0; l < loops; l++) for (const f of frames) parts.push(Buffer.from(upscale(f.color, w, h, k).buffer));
-  const vf = mp4
+  for (let l = 0; l < loops; l++) {
+    for (const [i, f] of frames.entries()) {
+      const data = Buffer.from(upscale(f.color, w, h, k).buffer);
+      const ticks = r.frameTicks?.[i] ?? 1;
+      for (let tick = 0; tick < ticks; tick++) parts.push(data);
+    }
+  }
+  let vf = mp4
     ? `pad=${evenW}:${evenH}:0:0:black,format=yuv420p`
     : "split[a][b];[a]palettegen=max_colors=255:stats_mode=full[p];[b][p]paletteuse=dither=none";
+  const gifTiming = [];
+  if (!mp4 && r.frameTicks) {
+    const starts = [];
+    let period = 0;
+    for (const hold of r.frameTicks) {
+      starts.push(period);
+      period += hold;
+    }
+    const select = starts.map(tick => `eq(mod(n,${period}),${tick})`).join("+");
+    vf = `select='${select}',${vf}`;
+    // GIF delay units are centiseconds. The last cel has no following timestamp to set its delay.
+    const start = (loops - 1) * period + starts[starts.length - 1];
+    const delay = Math.round(100 * loops * period / fps) - Math.round(100 * start / fps);
+    gifTiming.push("-fps_mode", "vfr", "-enc_time_base", "1:100", "-final_delay", String(Math.max(1, delay)));
+  }
   const args = ["-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", `${W}x${H}`, "-r", String(fps), "-i", "-", "-vf", vf];
   if (mp4) args.push("-c:v", "libx264", "-crf", "14", "-preset", "slow", "-movflags", "+faststart");
-  else args.push("-loop", "0");
+  else args.push(...gifTiming, "-loop", "0");
   args.push(file);
   mkdirSync(dirname(file), { recursive: true });
   const res = spawnSync("ffmpeg", args, { input: Buffer.concat(parts), maxBuffer: 1 << 30 });

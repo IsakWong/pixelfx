@@ -1,6 +1,6 @@
 # Catalog
 
-249 effects in 22 categories. Every one is a file in
+293 effects in 22 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## moves
@@ -166,7 +166,6 @@ hit sparks, shockwaves, landings.
 | Hit flash | `impacts/hit-flash` | one-shot 0.5s | 80×64 | The character takes damage: a white frame, then their own colors flushed red and blinking white, cooling off, while comic hit lines jab in at them. |
 | Hit spark | `impacts/hit-spark` | one-shot 0.5s | 136×80 | The everyday hit: a sharp, lopsided cross flare with one long ray along the blow round a white diamond core, then a cone of sparks and hot chips that fall and bounce. |
 | Impact frame | `impacts/impact-frame` | one-shot 0.3s | 320×180 | An anime impact: two frames of white with black burst lines rushing at the hit, two frames inverted, then the lines pull out past the edges and vanish. |
-| Laser impact | `impacts/laser-impact` | loop 0.8s | 56×44 | A laser collision: a crisp white diamond in a short star of taper rays, a hot pulse of light, and a spray of sparks thrown back along the beam. |
 | Parry | `impacts/parry` | one-shot 1s | 200×112 | Two blades clash: their edges flash in an X, a white four-point star rings out, a ring breaks into arcs and a fan of gold sparks sprays up and rains down. |
 | Ricochet | `impacts/ricochet` | one-shot 1.1s | 232×84 | A tracer streaks down onto the floor, glances off with a white-hot star and skips away at an angle, leaving a glowing skid while sparks skitter along the ground. |
 | Shield block | `impacts/shield-block` | one-shot 1.1s | 148×104 | A blow is caught on a half-dome of energy in front of the character: its diamond lattice flashes, a ripple runs over it, sparks glance off, then it blinks out cell by cell. |
@@ -402,6 +401,51 @@ JASA 本地定制：项目尺寸的冰封、纯光效等.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
+| 弧形挥击 | `custom/arc-swipe` | one-shot 0.34s | 56×56 | 横向弧形刀光扫过身前扇面，末端甩出几粒余火。 |
+| 区域压制爆炸 | `custom/artillery-blast` | one-shot 0.55s | 80×68 | 落点闪白，红橙火团向上迸开，冲击波贴地扫到判定边缘。 |
+| 区域压制落光 | `custom/artillery-warning` | one-shot 1.21s | 36×88 | 暗红碎光从高处汇成逐渐发亮的光核，压紧后坠向锁定点。 |
+| Barrage muzzle | `custom/barrage-muzzle` | one-shot 0.2s | 48×48 | An enemy barrage shot: a violet core flares at the muzzle, a ring snaps out and energy motes spray along the aim. |
+| Burning buff | `custom/burning-buff` | loop 1.2s | 48×64 | A sustained burning buff: flame tongues lick up a 24x38 body from feet to head, with a warm ground glow, rising embers, thin smoke and a flare every 0.6 s. |
+| Burning element | `custom/burning-element` | loop 0.8s | 16×24 | A single looping flame element on a transparent background, bottom-center aligned: a wide base, a licking tip, white-hot core and dark red rim, for Unity particle sheets. |
+| Chill snow | `custom/chill-snow` | loop 2s | 48×64 | Slow debuff: fine snow drifts down through the body and melts at the feet, a thin frost ring breathing on the floor and the odd flake twinkling. |
+| 暗星黑洞牵引 | `custom/dark-star-pull` | loop 1.6s | 132×132 | 贴地的暗紫圆环标记牵引边界，亮紫像素流一束束卷向黑洞中心。 |
+| 门洞开启微光 | `custom/door-open-motes` | loop 3.2s | 40×48 | Sparse gold motes drifting upward inside an open doorway, with a restrained violet threshold glow. |
+| 门边火把泛光 | `custom/door-torch-glow` | loop 3.2s | 32×32 | A small, low-opacity warm halo for the doorway torches. |
+| 属性追击命中 | `custom/element-proc-impact` | one-shot 0.35s | 32×32 | 追击弹落点瞬间闪白，淡金光环向外炸开，碎光在 0.35 秒内消散。 |
+| 敌人弹幕 · 红色圆弹 | `custom/enemy-barrage-orb` | loop 0.5s | 16×16 | 固定的朱红圆芯，两道长短不同的弧光沿弹芯转动。 |
+| Ghost · Idle | `custom/ghost` | loop 2.4s | 32×32 | 16 PPU 的布单幽灵。圆顶轻轻浮动，两只眼睛张望、眨动，波浪形裙摆拖在身后，落下几点微光。 |
+| Ghost · Die | `custom/ghost-die` | one-shot 1s | 32×32 | 幽灵悬停一瞬后落地摊开，空布褶收拢消失，最后几点灵光向上飘散。 |
+| Ghost · Hit | `custom/ghost-hit` | one-shot 0.33s | 32×32 | 右侧命中，布身短促亮起并向左折回，裙摆回弹后接回待机。 |
+| Ghost · Walk | `custom/ghost-walk` | loop 0.75s | 32×32 | 幽灵向右探身滑行，下摆慢半拍向后翻卷，身后留下一串短短的微光。原地循环，可镜像向左。 |
+| Hurt hit 24 | `custom/hurt-hit-24` | one-shot 0.45s | 24×24 | A compact hit landing on a character: a white cross flare over a diamond core, sparks thrown out, grit that falls and fades, all gone in 0.4s. |
 | Ice block 16 | `custom/ice-block-16` | one-shot 0.9s | 16×16 | A 16x16 block of ice forms, glints, cracks and shatters. No character, meant as a freeze overlay. |
 | Ice block 32 | `custom/ice-block-32` | one-shot 0.9s | 32×32 | A 32x32 block of ice forms, glints, cracks and shatters. No character, meant as a freeze overlay. |
+| Ice disc | `custom/ice-disc` | loop 0.5s | 36×36 | A spinning ice sawblade seen directly from above, with hooked white-edged teeth, spiral frost arms, a pale hub and sparks flying off the rim. |
+| Ice pillar | `custom/ice-pillar` | loop 2s | 48×48 | A tapered pillar of faceted ice sealing the lower body: translucent facets with a bright rim and core ridge, a narrow highlight sweeping up, frost glints and icicles at the base. |
+| Ice pillar break | `custom/ice-pillar-break` | one-shot 0.9s | 76×64 | The frozen pillar shatters: a white hero frame, faceted shards flung out and tumbling to the floor, cold vapour and snow, a frost ring spreading on the ground. |
+| Ice pillar rise | `custom/ice-pillar-rise` | one-shot 0.42s | 48×48 | The pillar erupts from the floor: a frost ring bursts, faceted ice crystallises upward with a bright growing edge, splinters fly off, and it settles into the full frozen shape. |
+| Icon charge cross | `custom/icon-charge-cross` | one-shot 0.34s | 64×64 | A HUD icon charge pop: a white core swells, four arms shoot out as a bright cross, a ring rolls past, then the afterglow contracts and fades. |
+| Icon charge ready | `custom/icon-charge-ready` | one-shot 0.6s | 80×80 | A HUD icon frame lights up in arcane blue: corner brackets snap on, the rim burns white-hot, an outer ring expands past the edge, sparks fly off, then the afterglow cools away. |
+| Imp barrage warning | `custom/imp-barrage-warning` | loop 1.2s | 48×24 | Three ember chevrons light up in order at the root of a directional telegraph. |
+| 小恶魔环形散射 | `custom/imp-ember-ring` | one-shot 0.42s | 104×104 | 弹丸从红橙色火环上散开，薄火环碎成沿地飞散的余烬。 |
+| 小恶魔封锁爆炸 | `custom/imp-lockdown-explosion` | one-shot 0.5s | 80×80 | 贴地的火团爆发，碎裂冲击波扩至落点边界，火星和暗烟迅速消散。 |
+| 小恶魔突进余火 | `custom/imp-trident-dash` | one-shot 0.27s | 34×24 | 突进时脚边擦出向后散开的火星。 |
+| 小恶魔挥击 | `custom/imp-trident-swipe` | one-shot 0.32s | 44×60 | 三叉杖划过近身扇面，明亮刃口带出几粒余火。 |
+| Imp weapon charge | `custom/imp-weapon-charge` | one-shot 1.2s | 28×28 | Three embers gather into a hot diamond at the staff tip, then break into cooling sparks. |
+| Item idle beacon | `custom/item-idle-beacon-24` | loop 2.4s | 24×40 | A thin light column tapering up from a dropped item, sparkles rising through it and a bright ring at the base. Loops; reads from across the room. |
+| Item idle orbit | `custom/item-idle-orbit-40` | loop 3s | 40×34 | A faint halo behind a dropped item with three motes circling it low to the floor, each winking as it passes. Loops. |
+| Item idle ring | `custom/item-idle-ring-32` | loop 2s | 32×26 | A small breathing ellipse of light on the floor around a dropped item, motes drifting up off its rim, a soft pool underneath. Loops. |
+| Laser impact | `custom/laser-impact` | loop 0.8s | 56×44 | A laser collision: a crisp white diamond in a short star of taper rays, a hot pulse of light, and a spray of sparks thrown back along the beam. |
+| Laser source | `custom/laser-source` | loop 0.8s | 32×32 | A looping laser origin: a white-hot core in a breathing star of taper rays, energy pulses running out along +X into the beam, sparks shed back from the source. |
+| Library Eyeball · Charge | `custom/library-eyeball-charge` | one-shot 1.25s | 48×48 | 巡书眼向右锁定，瞳孔逐渐缩紧，两道细光汇入虹膜，最后四分之一秒保持满蓄。 |
+| Library Eyeball · Die | `custom/library-eyeball-die` | one-shot 1s | 48×48 | 巡书眼缩瞳后加速坠落，落地压扁再回弹，两片纸屑分别翻落。第 24 帧消失。 |
+| Library Eyeball · Idle | `custom/library-eyeball-idle` | loop 1s | 48×48 | 巡书眼上下轻浮两像素，书签随身摆动，眼睑快速合上再舒展。24 帧循环。 |
+| Library Eyeball · Walk | `custom/library-eyeball-walk` | loop 0.75s | 48×48 | 巡书眼低身发力后向前滑，书签慢半拍甩出再收回。18 帧循环。 |
+| 魔法水晶 · Idle | `custom/magic-crystal-idle` | loop 2.4s | 32×40 | 一枚蓝晶悬在铜座上，缓慢起伏、微转，折光穿过晶心后在顶棱收成一颗星。 |
+| Rank up | `custom/rank-up` | one-shot 0.55s | 109×109 | A tier-up pop for a HUD letter: a white hero flash, a ring snapping outward, eight rays blooming then pulling back, gold sparkles flung wide and winking out. |
+| Reward gain | `custom/reward-gain` | one-shot 1.05s | 96×96 | Gold motes spiral in from every direction and gather into one bright orb at the chest; it flashes white, then shrinks and steps down the ramp to an ember. |
+| Top-down fire burst | `custom/topdown-fire-burst` | one-shot 1.25s | 128×128 | A 3/4 top-down fire explosion: white flash, a billowing fireball with a white-hot core and spiked rim, elliptical shock rings, sparks, smoke and a cooling scorch. |
+| 杖芯投射物 · 消散 | `custom/wand-core-dissipate` | one-shot 0.21s | 32×32 | 光核散点、音符余波、冰晶碎片、电火花与暗星坍缩。 |
+| 杖芯投射物 · 飞行 | `custom/wand-core-flight` | loop 0.5s | 32×32 | 双股以太、和弦回响、翻转的冰晶、分岔电弧和引力旋臂。 |
+| Wand fire | `custom/wand-muzzle` | one-shot 0.24s | 48×48 | A wand's cast: the tip blooms with a white-gold core, two rune rings snap outward and motes drift along the aim. |
 | Wisp fire 16 | `custom/wisp-fire-16` | loop 1.6s | 16×16 | A 16x16 fire wisp: a soul-flame core with a licking tail and rising embers, looping in place. |

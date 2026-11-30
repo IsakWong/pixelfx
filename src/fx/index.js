@@ -257,12 +257,10 @@ import * as custom_door_open_motes from "./custom/door-open-motes.js";
 import * as custom_door_torch_glow from "./custom/door-torch-glow.js";
 import * as custom_element_proc_impact from "./custom/element-proc-impact.js";
 import * as custom_enemy_barrage_orb from "./custom/enemy-barrage-orb.js";
-import * as custom_imp_barrage_warning from "./custom/imp-barrage-warning.js";
-import * as custom_imp_ember_ring from "./custom/imp-ember-ring.js";
-import * as custom_imp_lockdown_explosion from "./custom/imp-lockdown-explosion.js";
-import * as custom_imp_trident_dash from "./custom/imp-trident-dash.js";
-import * as custom_imp_trident_swipe from "./custom/imp-trident-swipe.js";
-import * as custom_imp_weapon_charge from "./custom/imp-weapon-charge.js";
+import * as custom_ghost from "./custom/ghost.js";
+import * as custom_ghost_die from "./custom/ghost-die.js";
+import * as custom_ghost_hit from "./custom/ghost-hit.js";
+import * as custom_ghost_walk from "./custom/ghost-walk.js";
 import * as custom_hurt_hit_24 from "./custom/hurt-hit-24.js";
 import * as custom_ice_block_16 from "./custom/ice-block-16.js";
 import * as custom_ice_block_32 from "./custom/ice-block-32.js";
@@ -272,11 +270,22 @@ import * as custom_ice_pillar_break from "./custom/ice-pillar-break.js";
 import * as custom_ice_pillar_rise from "./custom/ice-pillar-rise.js";
 import * as custom_icon_charge_cross from "./custom/icon-charge-cross.js";
 import * as custom_icon_charge_ready from "./custom/icon-charge-ready.js";
+import * as custom_imp_barrage_warning from "./custom/imp-barrage-warning.js";
+import * as custom_imp_ember_ring from "./custom/imp-ember-ring.js";
+import * as custom_imp_lockdown_explosion from "./custom/imp-lockdown-explosion.js";
+import * as custom_imp_trident_dash from "./custom/imp-trident-dash.js";
+import * as custom_imp_trident_swipe from "./custom/imp-trident-swipe.js";
+import * as custom_imp_weapon_charge from "./custom/imp-weapon-charge.js";
 import * as custom_item_idle_beacon_24 from "./custom/item-idle-beacon-24.js";
 import * as custom_item_idle_orbit_40 from "./custom/item-idle-orbit-40.js";
 import * as custom_item_idle_ring_32 from "./custom/item-idle-ring-32.js";
 import * as custom_laser_impact from "./custom/laser-impact.js";
 import * as custom_laser_source from "./custom/laser-source.js";
+import * as custom_library_eyeball_charge from "./custom/library-eyeball-charge.js";
+import * as custom_library_eyeball_die from "./custom/library-eyeball-die.js";
+import * as custom_library_eyeball_idle from "./custom/library-eyeball-idle.js";
+import * as custom_library_eyeball_walk from "./custom/library-eyeball-walk.js";
+import * as custom_magic_crystal_idle from "./custom/magic-crystal-idle.js";
 import * as custom_rank_up from "./custom/rank-up.js";
 import * as custom_reward_gain from "./custom/reward-gain.js";
 import * as custom_topdown_fire_burst from "./custom/topdown-fire-burst.js";
@@ -545,12 +554,10 @@ export const effects = {
   "custom/door-torch-glow": custom_door_torch_glow,
   "custom/element-proc-impact": custom_element_proc_impact,
   "custom/enemy-barrage-orb": custom_enemy_barrage_orb,
-  "custom/imp-barrage-warning": custom_imp_barrage_warning,
-  "custom/imp-ember-ring": custom_imp_ember_ring,
-  "custom/imp-lockdown-explosion": custom_imp_lockdown_explosion,
-  "custom/imp-trident-dash": custom_imp_trident_dash,
-  "custom/imp-trident-swipe": custom_imp_trident_swipe,
-  "custom/imp-weapon-charge": custom_imp_weapon_charge,
+  "custom/ghost": custom_ghost,
+  "custom/ghost-die": custom_ghost_die,
+  "custom/ghost-hit": custom_ghost_hit,
+  "custom/ghost-walk": custom_ghost_walk,
   "custom/hurt-hit-24": custom_hurt_hit_24,
   "custom/ice-block-16": custom_ice_block_16,
   "custom/ice-block-32": custom_ice_block_32,
@@ -560,11 +567,22 @@ export const effects = {
   "custom/ice-pillar-rise": custom_ice_pillar_rise,
   "custom/icon-charge-cross": custom_icon_charge_cross,
   "custom/icon-charge-ready": custom_icon_charge_ready,
+  "custom/imp-barrage-warning": custom_imp_barrage_warning,
+  "custom/imp-ember-ring": custom_imp_ember_ring,
+  "custom/imp-lockdown-explosion": custom_imp_lockdown_explosion,
+  "custom/imp-trident-dash": custom_imp_trident_dash,
+  "custom/imp-trident-swipe": custom_imp_trident_swipe,
+  "custom/imp-weapon-charge": custom_imp_weapon_charge,
   "custom/item-idle-beacon-24": custom_item_idle_beacon_24,
   "custom/item-idle-orbit-40": custom_item_idle_orbit_40,
   "custom/item-idle-ring-32": custom_item_idle_ring_32,
   "custom/laser-impact": custom_laser_impact,
   "custom/laser-source": custom_laser_source,
+  "custom/library-eyeball-charge": custom_library_eyeball_charge,
+  "custom/library-eyeball-die": custom_library_eyeball_die,
+  "custom/library-eyeball-idle": custom_library_eyeball_idle,
+  "custom/library-eyeball-walk": custom_library_eyeball_walk,
+  "custom/magic-crystal-idle": custom_magic_crystal_idle,
   "custom/rank-up": custom_rank_up,
   "custom/reward-gain": custom_reward_gain,
   "custom/topdown-fire-burst": custom_topdown_fire_burst,

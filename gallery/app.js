@@ -275,9 +275,12 @@ function actFacts(mod) {
 // the facts panel, with the frame count for the fps currently being previewed
 function facts(fx) {
   const m = fx.meta, fps = detail?.fps ?? m.fps;
-  const frames = Math.max(1, Math.round(m.duration * fps)) + (m.loop ? 0 : 1);
+  const holds = fps === m.fps ? m.frameTicks : undefined;
+  const frames = holds?.length ?? (Math.max(1, Math.round(m.duration * fps)) + (m.loop ? 0 : 1));
+  const timing = holds?.some(ticks => ticks > 1) ? "timed frames" : `frames at ${fps} fps`;
+  const seconds = holds ? holds.reduce((a, b) => a + b, 0) / fps : m.duration;
   $("#d-facts").replaceChildren(
-    ...[["kind", m.loop ? "loop" : "one-shot"], ["length", `${+m.duration.toFixed(2)} s, ${frames} frames at ${fps} fps`], ...(fx.mod.act ? [["acted", actFacts(fx.mod)]] : []), ["canvas", `${m.size[0]} × ${m.size[1]} px`], ["tags", m.tags.join(", ")]].flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]),
+    ...[["kind", m.loop ? "loop" : "one-shot"], ["length", `${+seconds.toFixed(2)} s, ${frames} ${timing}`], ...(fx.mod.act ? [["acted", actFacts(fx.mod)]] : []), ["canvas", `${m.size[0]} × ${m.size[1]} px`], ["tags", m.tags.join(", ")]].flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]),
   );
 }
 // changing fps resamples the simulation: same duration, fewer or more frames
@@ -317,7 +320,9 @@ function code(fx) {
   $("#d-src").href = `${REPO}/blob/main/src/fx/${fx.id}.js`;
 }
 function sheet() {
-  const fx = detail.fx, m = fx.meta, [w, h] = m.size, fps = detail.fps, n = Math.max(1, Math.round(m.duration * fps) + (m.loop ? 0 : 1));
+  const fx = detail.fx, m = fx.meta, [w, h] = m.size, fps = detail.fps;
+  const holds = fps === m.fps ? m.frameTicks : undefined;
+  const n = holds?.length ?? Math.max(1, Math.round(m.duration * fps) + (m.loop ? 0 : 1));
   const s = detail.sheetScale ?? 1, sw = Math.max(1, Math.round(w * s)), sh = Math.max(1, Math.round(h * s));
   const cols = Math.min(n, Math.max(1, Math.ceil(Math.sqrt((n * h) / w)))), rows = Math.ceil(n / cols);
   const cv = el("canvas", { width: cols * sw, height: rows * sh }), ctx = cv.getContext("2d");
@@ -326,7 +331,7 @@ function sheet() {
   const frame = createFrame(w, h), img = tctx.createImageData(w, h);
   const inst = createFx(fx.mod, { x: m.origin[0], y: m.origin[1], ...detail.opts, flip: detail.flip });
   for (let i = 0; i < n; i++) {
-    if (i) inst.update(1 / fps);
+    if (i) inst.update((holds?.[i - 1] ?? 1) / fps);
     inst.draw(clearFrame(frame));
     composite(frame, img.data, null);
     tctx.putImageData(img, 0, 0);
@@ -335,7 +340,8 @@ function sheet() {
   const k = Math.max(1, Math.min(4, Math.floor(1100 / (cols * sw))));
   const pic = el("img", { src: cv.toDataURL("image/png"), alt: `${m.name} sprite sheet`, width: cols * sw * k, height: rows * sh * k });
   const pct = s === 1 ? "" : ` (${Math.round(s * 100)}%)`, flag = s === 1 ? "" : ` --scale ${Math.round(s * 100)}%`, fpsFlag = fps === m.fps ? "" : ` --fps ${fps}`;
-  $("#d-sheet").replaceChildren(pic, el("p", { textContent: `${n} frames of ${sw} × ${sh} px${pct}, ${cols} across, ${fps} fps, ${m.loop ? "loops" : "plays once"}. Save the image, or run: node tools/render.mjs ${fx.id} --sheet${flag}${fpsFlag}` }));
+  const timing = holds?.some(ticks => ticks > 1) ? "variable frame durations" : `${fps} fps`;
+  $("#d-sheet").replaceChildren(pic, el("p", { textContent: `${n} frames of ${sw} × ${sh} px${pct}, ${cols} across, ${timing}, ${m.loop ? "loops" : "plays once"}. Save the image, or run: node tools/render.mjs ${fx.id} --sheet${flag}${fpsFlag}` }));
 }
 function wireDetail() {
   const d = $("#detail");

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 按 JASA 的导入规则渲染 pixelfx 效果：
-//   默认帧率读 AsepriteImportConfig.DefaultFrameRate（当前 60），只允许整数倍缩放（16 PPU 像素对齐），
+//   逐帧原画默认沿用自己的停留时间，其他效果读 AsepriteImportConfig.DefaultFrameRate。
+//   只允许整数倍缩放（16 PPU 像素对齐），
 //   直接产出 Assets/JASA/Content/特效/VFX_<name>.aseprite。
 //
 //   node tools/jasa.mjs fire/torch
@@ -75,11 +76,12 @@ if (!Number.isInteger(scale) || scale < 1) {
   console.error(`JASA 只允许整数倍缩放（1×、2×、3×…），收到 --scale ${flags.scale}`);
   process.exit(1);
 }
-let fps;
+const projectFps = defaultFps();
+let overrideFps;
 try {
-  fps = parseFps(flags.fps, defaultFps());
+  overrideFps = parseFps(flags.fps);
 } catch (e) {
-  console.error(`${e.message}（JASA 默认 ${defaultFps()} fps）`);
+  console.error(`${e.message}（JASA 默认 ${projectFps} fps）`);
   process.exit(1);
 }
 const out = flags.out ? resolve(flags.out) : DEFAULT_OUT;
@@ -88,6 +90,7 @@ let failed = 0;
 for (const id of resolveIds(ids)) {
   try {
     const fx = await loadEffect(id);
+    const fps = overrideFps ?? (fx.meta.frameTicks ? fx.meta.fps : projectFps);
     const [w, h] = fx.meta.size, [ox, oy] = fx.meta.origin;
     if (!Number.isInteger(ox) || !Number.isInteger(oy))
       throw new Error(`origin 必须是整数像素：${fx.meta.origin}`);

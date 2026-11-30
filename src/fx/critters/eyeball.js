@@ -52,9 +52,11 @@ function veins(seed) {
   return out;
 }
 
-function eye(g, C, Fl, I, t, seed) {
+// 角色动作可传入视线、闭眼量与瞳孔半径，仍由同一套眼白、血丝和眼睑绘制。
+export function paintEyeball(g, C, Fl, I, t, seed, pose = {}) {
   g.clear();
-  const [lx, ly] = look(t), L = lid(t), V = veins(seed);
+  const [lx, ly] = pose.gaze ?? look(t), L = pose.blink ?? lid(t), V = veins(seed);
+  const vein = pose.vein ?? VEIN, fineVein = pose.fineVein ?? mix(vein, C[3], 0.45);
   const lit = (x, y, k) => Math.hypot(-4 + (x + 4) / k, -4.5 + (y + 4.5) / k) <= R;
   // the sclera: a wet sphere lit from the top-left, pinker in its shadow
   g.shade(-R, -R, R, R, (x, y) => {
@@ -66,24 +68,29 @@ function eye(g, C, Fl, I, t, seed) {
   // veins ride the eyeball as it turns
   for (const pts of V) {
     const sh = pts.map(([x, y]) => [x + lx * 0.35 * (1 - Math.hypot(x, y) / R), y + ly * 0.35 * (1 - Math.hypot(x, y) / R)]);
-    for (let k = 1; k < sh.length; k++) g.line(sh[k - 1][0], sh[k - 1][1], sh[k][0], sh[k][1], k < 2 ? VEIN : mix(VEIN, C[3], 0.45));
+    for (let k = 1; k < sh.length; k++) g.line(sh[k - 1][0], sh[k - 1][1], sh[k][0], sh[k][1], k < 2 ? vein : fineVein);
   }
   // the iris, foreshortened as it turns away, a dark ring, a green that brightens toward the pupil
   const off = Math.hypot(lx, ly), fx = 1 - 0.32 * (Math.abs(lx) / R) ** 1.4 * 3, fy = 1 - 0.32 * (Math.abs(ly) / R) ** 1.4 * 3;
-  const ir = 6.4, pr = 2 + 0.4 * Math.sin((t / D) * TAU * 2);
+  const ir = pose.irisRadius ?? 6.4, pr = pose.pupil ?? 2 + 0.4 * Math.sin((t / D) * TAU * 2);
   g.shade(lx - ir - 1, ly - ir - 1, lx + ir + 1, ly + ir + 1, (x, y) => {
     const dx = (x - lx) / (ir * fx), dy = (y - ly) / (ir * fy), d = Math.hypot(dx, dy);
     if (d > 1 || Math.hypot(x, y) > R - 0.5) return 0;
     const pd = Math.hypot((x - lx) / fx, (y - ly) / fy);
     if (pd < pr) return C[0];
-    if (d > 0.86) return I[0];
+    // 蓄力光从瞳孔向外推进，仍沿用虹膜的放射纹和眼睑遮挡。
+    const tones = pose.chargedIris && d <= pose.charge ? pose.chargedIris : I;
+    if (d > 0.86) return tones[0];
     const ang = Math.atan2(dy, dx), streak = Math.sin(ang * 9 + d * 4) > 0.5;
-    if (d < 0.5) return streak ? I[4] : I[3];
-    if (d < 0.7) return streak ? I[3] : I[2];
-    return streak ? I[2] : I[1];
+    if (d < 0.5) return streak ? tones[4] : tones[3];
+    if (d < 0.7) return streak ? tones[3] : tones[2];
+    return streak ? tones[2] : tones[1];
   });
   // a fixed glint from the light, whichever way it looks
-  if (L < 0.5) g.set(-4, -5, C[5]), g.set(-3, -5, C[5]), g.set(-4, -4, C[5]), g.set(1, -2, C[5]);
+  if (L < 0.5) {
+    const [x, y] = pose.glint ?? [-4, -5];
+    g.set(x, y, C[5]); g.set(x + 1, y, C[5]); g.set(x, y + 1, C[5]); g.set(x + 5, y + 3, C[5]);
+  }
   // the lids: fleshy shells over the top and bottom, lit like the ball they wrap, the upper one sweeping down to blink
   const up = lerp(-R + 3, R * 0.42, L), dn = lerp(R - 2.2, R * 0.42, L);
   const flit = (x, y, k) => Math.hypot(-4 + (x + 4) / k, -5 + (y + 5) / k) <= R + 0.6;
@@ -115,7 +122,7 @@ export function draw(p, time, o) {
   ng.outline(Fl[0]);
   ng.draw(p);
   const g = GRID;
-  eye(g, C, Fl, I, t, o.seed);
+  paintEyeball(g, C, Fl, I, t, o.seed);
   g.draw(p, 1, S.x, S.y);
   // the iris glows, an eerie halo round the whole eye, motes circling it
   const [lx, ly] = look(t), snap = Math.max(...LOOKS.map(([t0]) => Math.max(0, 1 - Math.abs(wrap(t - t0 + D / 2, D) - D / 2) / 0.2)));
