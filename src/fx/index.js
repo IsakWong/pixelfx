@@ -246,9 +246,13 @@ import * as critters_slime from "./critters/slime.js";
 import * as critters_snake from "./critters/snake.js";
 import * as critters_wisp from "./critters/wisp.js";
 import * as custom_arc_swipe from "./custom/arc-swipe.js";
+import * as custom_aether_potion_burst from "./custom/aether-potion-burst.js";
 import * as custom_artillery_blast from "./custom/artillery-blast.js";
 import * as custom_artillery_warning from "./custom/artillery-warning.js";
+import * as custom_astrology_crystal_charge from "./custom/astrology-crystal-charge.js";
+import * as custom_astrology_crystal_impact from "./custom/astrology-crystal-impact.js";
 import * as custom_barrage_muzzle from "./custom/barrage-muzzle.js";
+import * as custom_burn_flame_4 from "./custom/burn-flame-4.js";
 import * as custom_burning_buff from "./custom/burning-buff.js";
 import * as custom_burning_element from "./custom/burning-element.js";
 import * as custom_chill_snow from "./custom/chill-snow.js";
@@ -262,6 +266,7 @@ import * as custom_ghost_die from "./custom/ghost-die.js";
 import * as custom_ghost_hit from "./custom/ghost-hit.js";
 import * as custom_ghost_walk from "./custom/ghost-walk.js";
 import * as custom_hurt_hit_24 from "./custom/hurt-hit-24.js";
+import * as custom_absolute_zero from "./custom/absolute-zero.js";
 import * as custom_ice_block_16 from "./custom/ice-block-16.js";
 import * as custom_ice_block_32 from "./custom/ice-block-32.js";
 import * as custom_ice_disc from "./custom/ice-disc.js";
@@ -284,14 +289,19 @@ import * as custom_laser_source from "./custom/laser-source.js";
 import * as custom_library_eyeball_charge from "./custom/library-eyeball-charge.js";
 import * as custom_library_eyeball_die from "./custom/library-eyeball-die.js";
 import * as custom_library_eyeball_idle from "./custom/library-eyeball-idle.js";
+import * as custom_library_eyeball_muzzle from "./custom/library-eyeball-muzzle.js";
+import * as custom_library_eyeball_release from "./custom/library-eyeball-release.js";
 import * as custom_library_eyeball_walk from "./custom/library-eyeball-walk.js";
 import * as custom_magic_crystal_idle from "./custom/magic-crystal-idle.js";
 import * as custom_rank_up from "./custom/rank-up.js";
 import * as custom_reward_gain from "./custom/reward-gain.js";
 import * as custom_topdown_fire_burst from "./custom/topdown-fire-burst.js";
+import * as custom_demo_sword_charge from "./custom/demo-sword-charge.js";
+import * as custom_wand_charge_thrust from "./custom/wand-charge-thrust.js";
 import * as custom_wand_core_dissipate from "./custom/wand-core-dissipate.js";
 import * as custom_wand_core_flight from "./custom/wand-core-flight.js";
 import * as custom_wand_muzzle from "./custom/wand-muzzle.js";
+import * as custom_wand_perfect_thrust from "./custom/wand-perfect-thrust.js";
 import * as custom_wisp_fire_16 from "./custom/wisp-fire-16.js";
 
 export { categories } from "./categories.js";
@@ -543,9 +553,13 @@ export const effects = {
   "critters/snake": critters_snake,
   "critters/wisp": critters_wisp,
   "custom/arc-swipe": custom_arc_swipe,
+  "custom/aether-potion-burst": custom_aether_potion_burst,
   "custom/artillery-blast": custom_artillery_blast,
   "custom/artillery-warning": custom_artillery_warning,
+  "custom/astrology-crystal-charge": custom_astrology_crystal_charge,
+  "custom/astrology-crystal-impact": custom_astrology_crystal_impact,
   "custom/barrage-muzzle": custom_barrage_muzzle,
+  "custom/burn-flame-4": custom_burn_flame_4,
   "custom/burning-buff": custom_burning_buff,
   "custom/burning-element": custom_burning_element,
   "custom/chill-snow": custom_chill_snow,
@@ -559,6 +573,7 @@ export const effects = {
   "custom/ghost-hit": custom_ghost_hit,
   "custom/ghost-walk": custom_ghost_walk,
   "custom/hurt-hit-24": custom_hurt_hit_24,
+  "custom/absolute-zero": custom_absolute_zero,
   "custom/ice-block-16": custom_ice_block_16,
   "custom/ice-block-32": custom_ice_block_32,
   "custom/ice-disc": custom_ice_disc,
@@ -581,13 +596,18 @@ export const effects = {
   "custom/library-eyeball-charge": custom_library_eyeball_charge,
   "custom/library-eyeball-die": custom_library_eyeball_die,
   "custom/library-eyeball-idle": custom_library_eyeball_idle,
+  "custom/library-eyeball-muzzle": custom_library_eyeball_muzzle,
+  "custom/library-eyeball-release": custom_library_eyeball_release,
   "custom/library-eyeball-walk": custom_library_eyeball_walk,
   "custom/magic-crystal-idle": custom_magic_crystal_idle,
   "custom/rank-up": custom_rank_up,
   "custom/reward-gain": custom_reward_gain,
   "custom/topdown-fire-burst": custom_topdown_fire_burst,
+  "custom/demo-sword-charge": custom_demo_sword_charge,
+  "custom/wand-charge-thrust": custom_wand_charge_thrust,
   "custom/wand-core-dissipate": custom_wand_core_dissipate,
   "custom/wand-core-flight": custom_wand_core_flight,
   "custom/wand-muzzle": custom_wand_muzzle,
+  "custom/wand-perfect-thrust": custom_wand_perfect_thrust,
   "custom/wisp-fire-16": custom_wisp_fire_16,
 };

@@ -1,4 +1,4 @@
-// 四个动作共用 PixelFX 的眼球、书封和书签。
+// 巡书眼各动作共用 PixelFX 的眼球、书封和书签。
 import { fit } from "../../core/index.js";
 import { paintEyeball } from "../critters/eyeball.js";
 import { Grid } from "../critters/_lib.js";
@@ -10,6 +10,7 @@ export const character = {
     flesh: ["#3e2731", "#68386c", "#b55088", "#f6757a", "#e8b796"],
     iris: ["#193c3e", "#265c42", "#3e8948", "#63c74d", "#fee761"],
     brass: ["#733e39", "#b86f50", "#feae34", "#fee761"],
+    focus: ["#193c3e", "#124e89", "#0099db", "#2ce8f5", "#ffffff"],
     seed: 1,
   },
 };

@@ -14,15 +14,15 @@ const motion = poseTimeline(30, frame => {
     tailDrag: rest.tailDrag - 6.0 * gather + 2.4 * settle + 0.7 * gather * Math.sin(frame / 3),
     tailWave: rest.tailWave - 3.3 * gather + 0.8 * settle + 0.5 * gather * Math.sin(frame / 4),
     ray: frame >= 8 && frame <= 22 ? 14 - 13 * smooth(7, 23, frame) : 0,
+    moteSpread: frame >= 10 && frame < 24 ? 1 - smooth(9, 25, frame) : 0,
     spark: Math.round(curve(frame, sparkRadius)),
   };
 });
 
 export const meta = {
   ...character, ...motion.timing, name: "Library Eyeball · Charge",
-  desc: "巡书眼向右锁定，瞳孔逐渐缩紧，两道细光汇入虹膜，最后四分之一秒保持满蓄。",
+  desc: "巡书眼向右锁定，瞳孔收紧，细光和光屑汇入虹膜，最后四分之一秒保持青白满蓄。",
   tags: ["eyeball", "character", "charge", "cast", "windup", "library", "custom"],
-  options: { ...character.options, focus: ["#193c3e", "#124e89", "#0099db", "#2ce8f5", "#ffffff"] },
 };
 
 export function drawBack(p, t, o) {
@@ -43,9 +43,17 @@ export function draw(p, t, o) {
     p.line(x + dx + 2, y - dy - 1, x + dx, y - dy, col);
     p.line(x - dx - 2, y + dy + 1, x - dx, y + dy, col);
   }
+  if (pose.moteSpread > 0) {
+    const span = pose.moteSpread;
+    const color = span > 0.5 ? focus[2] : focus[3];
+    p.px(x + Math.round(7 * span), y - Math.round(12 * span), color);
+    p.px(x + Math.round(10 * span), y + Math.round(8 * span), color);
+    p.px(x - Math.round(12 * span), y - Math.round(3 * span), color);
+  }
   if (pose.spark) {
     p.line(x - pose.spark, y, x + pose.spark, y, focus[3]);
     if (pose.spark > 1) p.line(x, y - 1, x, y + 1, focus[3]);
     p.px(x, y, focus[4]);
+    if (pose.charge > 0.99) p.px(x + 1, y, focus[4]);
   }
 }
