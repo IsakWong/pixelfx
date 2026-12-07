@@ -255,9 +255,13 @@ import * as custom_barrage_muzzle from "./custom/barrage-muzzle.js";
 import * as custom_burn_flame_4 from "./custom/burn-flame-4.js";
 import * as custom_burning_buff from "./custom/burning-buff.js";
 import * as custom_burning_element from "./custom/burning-element.js";
+import * as custom_charged_burst from "./custom/charged-burst.js";
 import * as custom_chill_snow from "./custom/chill-snow.js";
 import * as custom_dark_star_pull from "./custom/dark-star-pull.js";
 import * as custom_door_open_motes from "./custom/door-open-motes.js";
+import * as custom_door_seal_lock from "./custom/door-seal-lock.js";
+import * as custom_door_seal_locked from "./custom/door-seal-locked.js";
+import * as custom_door_seal_unlock from "./custom/door-seal-unlock.js";
 import * as custom_door_torch_glow from "./custom/door-torch-glow.js";
 import * as custom_element_proc_impact from "./custom/element-proc-impact.js";
 import * as custom_enemy_barrage_orb from "./custom/enemy-barrage-orb.js";
@@ -303,6 +307,26 @@ import * as custom_wand_core_flight from "./custom/wand-core-flight.js";
 import * as custom_wand_muzzle from "./custom/wand-muzzle.js";
 import * as custom_wand_perfect_thrust from "./custom/wand-perfect-thrust.js";
 import * as custom_wisp_fire_16 from "./custom/wisp-fire-16.js";
+import * as custom_elite_candle_flame_burst from "./custom/elite-candle-flame-burst.js";
+import * as custom_elite_candle_wax_muzzle from "./custom/elite-candle-wax-muzzle.js";
+import * as custom_elite_book_heavy_slam from "./custom/elite-book-heavy-slam.js";
+import * as custom_elite_crystal_starline from "./custom/elite-crystal-starline.js";
+import * as custom_elite_crystal_repulse_ring from "./custom/elite-crystal-repulse-ring.js";
+import * as custom_elite_ghost_blink from "./custom/elite-ghost-blink.js";
+import * as custom_elite_ghost_wisp_muzzle from "./custom/elite-ghost-wisp-muzzle.js";
+import * as custom_elite_slime_splatter from "./custom/elite-slime-splatter.js";
+import * as custom_elite_bulwark_quake from "./custom/elite-bulwark-quake.js";
+import * as custom_elite_book_rune_ring from "./custom/elite-book-rune-ring.js";
+import * as custom_elite_suppressor_burst from "./custom/elite-suppressor-burst.js";
+import * as custom_elite_skeleton_cleave from "./custom/elite-skeleton-cleave.js";
+import * as custom_lantern_summoner_idle from "./custom/lantern-summoner-idle.js";
+import * as custom_lantern_summoner_walk from "./custom/lantern-summoner-walk.js";
+import * as custom_lantern_summoner_cast from "./custom/lantern-summoner-cast.js";
+import * as custom_lantern_summoner_release from "./custom/lantern-summoner-release.js";
+import * as custom_lantern_summoner_hit from "./custom/lantern-summoner-hit.js";
+import * as custom_lantern_summoner_die from "./custom/lantern-summoner-die.js";
+import * as custom_elite_lantern_summon_circle from "./custom/elite-lantern-summon-circle.js";
+import * as custom_elite_lantern_ward_muzzle from "./custom/elite-lantern-ward-muzzle.js";
 
 export { categories } from "./categories.js";
 
@@ -562,9 +586,13 @@ export const effects = {
   "custom/burn-flame-4": custom_burn_flame_4,
   "custom/burning-buff": custom_burning_buff,
   "custom/burning-element": custom_burning_element,
+  "custom/charged-burst": custom_charged_burst,
   "custom/chill-snow": custom_chill_snow,
   "custom/dark-star-pull": custom_dark_star_pull,
   "custom/door-open-motes": custom_door_open_motes,
+  "custom/door-seal-lock": custom_door_seal_lock,
+  "custom/door-seal-locked": custom_door_seal_locked,
+  "custom/door-seal-unlock": custom_door_seal_unlock,
   "custom/door-torch-glow": custom_door_torch_glow,
   "custom/element-proc-impact": custom_element_proc_impact,
   "custom/enemy-barrage-orb": custom_enemy_barrage_orb,
@@ -610,4 +638,24 @@ export const effects = {
   "custom/wand-muzzle": custom_wand_muzzle,
   "custom/wand-perfect-thrust": custom_wand_perfect_thrust,
   "custom/wisp-fire-16": custom_wisp_fire_16,
+  "custom/elite-candle-flame-burst": custom_elite_candle_flame_burst,
+  "custom/elite-candle-wax-muzzle": custom_elite_candle_wax_muzzle,
+  "custom/elite-book-heavy-slam": custom_elite_book_heavy_slam,
+  "custom/elite-crystal-starline": custom_elite_crystal_starline,
+  "custom/elite-crystal-repulse-ring": custom_elite_crystal_repulse_ring,
+  "custom/elite-ghost-blink": custom_elite_ghost_blink,
+  "custom/elite-ghost-wisp-muzzle": custom_elite_ghost_wisp_muzzle,
+  "custom/elite-slime-splatter": custom_elite_slime_splatter,
+  "custom/elite-bulwark-quake": custom_elite_bulwark_quake,
+  "custom/elite-book-rune-ring": custom_elite_book_rune_ring,
+  "custom/elite-suppressor-burst": custom_elite_suppressor_burst,
+  "custom/elite-skeleton-cleave": custom_elite_skeleton_cleave,
+  "custom/lantern-summoner-idle": custom_lantern_summoner_idle,
+  "custom/lantern-summoner-walk": custom_lantern_summoner_walk,
+  "custom/lantern-summoner-cast": custom_lantern_summoner_cast,
+  "custom/lantern-summoner-release": custom_lantern_summoner_release,
+  "custom/lantern-summoner-hit": custom_lantern_summoner_hit,
+  "custom/lantern-summoner-die": custom_lantern_summoner_die,
+  "custom/elite-lantern-summon-circle": custom_elite_lantern_summon_circle,
+  "custom/elite-lantern-ward-muzzle": custom_elite_lantern_ward_muzzle,
 };
