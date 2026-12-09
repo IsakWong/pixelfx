@@ -245,32 +245,56 @@ import * as critters_jellyfish from "./critters/jellyfish.js";
 import * as critters_slime from "./critters/slime.js";
 import * as critters_snake from "./critters/snake.js";
 import * as critters_wisp from "./critters/wisp.js";
-import * as custom_arc_swipe from "./custom/arc-swipe.js";
+import * as custom_absolute_zero from "./custom/absolute-zero.js";
 import * as custom_aether_potion_burst from "./custom/aether-potion-burst.js";
+import * as custom_arc_swipe from "./custom/arc-swipe.js";
 import * as custom_artillery_blast from "./custom/artillery-blast.js";
 import * as custom_artillery_warning from "./custom/artillery-warning.js";
 import * as custom_astrology_crystal_charge from "./custom/astrology-crystal-charge.js";
 import * as custom_astrology_crystal_impact from "./custom/astrology-crystal-impact.js";
 import * as custom_barrage_muzzle from "./custom/barrage-muzzle.js";
+import * as custom_boss_disco_spotlight from "./custom/boss-disco-spotlight.js";
+import * as custom_boss_disco_telegraph from "./custom/boss-disco-telegraph.js";
 import * as custom_burn_flame_4 from "./custom/burn-flame-4.js";
 import * as custom_burning_buff from "./custom/burning-buff.js";
 import * as custom_burning_element from "./custom/burning-element.js";
 import * as custom_charged_burst from "./custom/charged-burst.js";
 import * as custom_chill_snow from "./custom/chill-snow.js";
 import * as custom_dark_star_pull from "./custom/dark-star-pull.js";
+import * as custom_demo_sword_charge from "./custom/demo-sword-charge.js";
 import * as custom_door_open_motes from "./custom/door-open-motes.js";
 import * as custom_door_seal_lock from "./custom/door-seal-lock.js";
 import * as custom_door_seal_locked from "./custom/door-seal-locked.js";
 import * as custom_door_seal_unlock from "./custom/door-seal-unlock.js";
 import * as custom_door_torch_glow from "./custom/door-torch-glow.js";
 import * as custom_element_proc_impact from "./custom/element-proc-impact.js";
+import * as custom_elite_book_heavy_slam from "./custom/elite-book-heavy-slam.js";
+import * as custom_elite_book_rune_ring from "./custom/elite-book-rune-ring.js";
+import * as custom_elite_bulwark_quake from "./custom/elite-bulwark-quake.js";
+import * as custom_elite_candle_flame_burst from "./custom/elite-candle-flame-burst.js";
+import * as custom_elite_candle_wax_muzzle from "./custom/elite-candle-wax-muzzle.js";
+import * as custom_elite_crystal_repulse_ring from "./custom/elite-crystal-repulse-ring.js";
+import * as custom_elite_crystal_starline from "./custom/elite-crystal-starline.js";
+import * as custom_elite_ghost_blink from "./custom/elite-ghost-blink.js";
+import * as custom_elite_ghost_wisp_muzzle from "./custom/elite-ghost-wisp-muzzle.js";
+import * as custom_elite_lantern_summon_circle from "./custom/elite-lantern-summon-circle.js";
+import * as custom_elite_lantern_ward_muzzle from "./custom/elite-lantern-ward-muzzle.js";
+import * as custom_elite_skeleton_cleave from "./custom/elite-skeleton-cleave.js";
+import * as custom_elite_slime_splatter from "./custom/elite-slime-splatter.js";
+import * as custom_elite_suppressor_burst from "./custom/elite-suppressor-burst.js";
 import * as custom_enemy_barrage_orb from "./custom/enemy-barrage-orb.js";
 import * as custom_ghost from "./custom/ghost.js";
 import * as custom_ghost_die from "./custom/ghost-die.js";
 import * as custom_ghost_hit from "./custom/ghost-hit.js";
 import * as custom_ghost_walk from "./custom/ghost-walk.js";
+import * as custom_hazard_explosion_burst from "./custom/hazard-explosion-burst.js";
+import * as custom_hazard_freeze_burst from "./custom/hazard-freeze-burst.js";
+import * as custom_hazard_poison_burst from "./custom/hazard-poison-burst.js";
+import * as custom_hazard_poison_cloud from "./custom/hazard-poison-cloud.js";
+import * as custom_hazard_warning_explosion from "./custom/hazard-warning-explosion.js";
+import * as custom_hazard_warning_freeze from "./custom/hazard-warning-freeze.js";
+import * as custom_hazard_warning_poison from "./custom/hazard-warning-poison.js";
 import * as custom_hurt_hit_24 from "./custom/hurt-hit-24.js";
-import * as custom_absolute_zero from "./custom/absolute-zero.js";
 import * as custom_ice_block_16 from "./custom/ice-block-16.js";
 import * as custom_ice_block_32 from "./custom/ice-block-32.js";
 import * as custom_ice_disc from "./custom/ice-disc.js";
@@ -288,6 +312,12 @@ import * as custom_imp_weapon_charge from "./custom/imp-weapon-charge.js";
 import * as custom_item_idle_beacon_24 from "./custom/item-idle-beacon-24.js";
 import * as custom_item_idle_orbit_40 from "./custom/item-idle-orbit-40.js";
 import * as custom_item_idle_ring_32 from "./custom/item-idle-ring-32.js";
+import * as custom_lantern_summoner_cast from "./custom/lantern-summoner-cast.js";
+import * as custom_lantern_summoner_die from "./custom/lantern-summoner-die.js";
+import * as custom_lantern_summoner_hit from "./custom/lantern-summoner-hit.js";
+import * as custom_lantern_summoner_idle from "./custom/lantern-summoner-idle.js";
+import * as custom_lantern_summoner_release from "./custom/lantern-summoner-release.js";
+import * as custom_lantern_summoner_walk from "./custom/lantern-summoner-walk.js";
 import * as custom_laser_impact from "./custom/laser-impact.js";
 import * as custom_laser_source from "./custom/laser-source.js";
 import * as custom_library_eyeball_charge from "./custom/library-eyeball-charge.js";
@@ -300,33 +330,12 @@ import * as custom_magic_crystal_idle from "./custom/magic-crystal-idle.js";
 import * as custom_rank_up from "./custom/rank-up.js";
 import * as custom_reward_gain from "./custom/reward-gain.js";
 import * as custom_topdown_fire_burst from "./custom/topdown-fire-burst.js";
-import * as custom_demo_sword_charge from "./custom/demo-sword-charge.js";
 import * as custom_wand_charge_thrust from "./custom/wand-charge-thrust.js";
 import * as custom_wand_core_dissipate from "./custom/wand-core-dissipate.js";
 import * as custom_wand_core_flight from "./custom/wand-core-flight.js";
 import * as custom_wand_muzzle from "./custom/wand-muzzle.js";
 import * as custom_wand_perfect_thrust from "./custom/wand-perfect-thrust.js";
 import * as custom_wisp_fire_16 from "./custom/wisp-fire-16.js";
-import * as custom_elite_candle_flame_burst from "./custom/elite-candle-flame-burst.js";
-import * as custom_elite_candle_wax_muzzle from "./custom/elite-candle-wax-muzzle.js";
-import * as custom_elite_book_heavy_slam from "./custom/elite-book-heavy-slam.js";
-import * as custom_elite_crystal_starline from "./custom/elite-crystal-starline.js";
-import * as custom_elite_crystal_repulse_ring from "./custom/elite-crystal-repulse-ring.js";
-import * as custom_elite_ghost_blink from "./custom/elite-ghost-blink.js";
-import * as custom_elite_ghost_wisp_muzzle from "./custom/elite-ghost-wisp-muzzle.js";
-import * as custom_elite_slime_splatter from "./custom/elite-slime-splatter.js";
-import * as custom_elite_bulwark_quake from "./custom/elite-bulwark-quake.js";
-import * as custom_elite_book_rune_ring from "./custom/elite-book-rune-ring.js";
-import * as custom_elite_suppressor_burst from "./custom/elite-suppressor-burst.js";
-import * as custom_elite_skeleton_cleave from "./custom/elite-skeleton-cleave.js";
-import * as custom_lantern_summoner_idle from "./custom/lantern-summoner-idle.js";
-import * as custom_lantern_summoner_walk from "./custom/lantern-summoner-walk.js";
-import * as custom_lantern_summoner_cast from "./custom/lantern-summoner-cast.js";
-import * as custom_lantern_summoner_release from "./custom/lantern-summoner-release.js";
-import * as custom_lantern_summoner_hit from "./custom/lantern-summoner-hit.js";
-import * as custom_lantern_summoner_die from "./custom/lantern-summoner-die.js";
-import * as custom_elite_lantern_summon_circle from "./custom/elite-lantern-summon-circle.js";
-import * as custom_elite_lantern_ward_muzzle from "./custom/elite-lantern-ward-muzzle.js";
 
 export { categories } from "./categories.js";
 
@@ -576,32 +585,56 @@ export const effects = {
   "critters/slime": critters_slime,
   "critters/snake": critters_snake,
   "critters/wisp": critters_wisp,
-  "custom/arc-swipe": custom_arc_swipe,
+  "custom/absolute-zero": custom_absolute_zero,
   "custom/aether-potion-burst": custom_aether_potion_burst,
+  "custom/arc-swipe": custom_arc_swipe,
   "custom/artillery-blast": custom_artillery_blast,
   "custom/artillery-warning": custom_artillery_warning,
   "custom/astrology-crystal-charge": custom_astrology_crystal_charge,
   "custom/astrology-crystal-impact": custom_astrology_crystal_impact,
   "custom/barrage-muzzle": custom_barrage_muzzle,
+  "custom/boss-disco-spotlight": custom_boss_disco_spotlight,
+  "custom/boss-disco-telegraph": custom_boss_disco_telegraph,
   "custom/burn-flame-4": custom_burn_flame_4,
   "custom/burning-buff": custom_burning_buff,
   "custom/burning-element": custom_burning_element,
   "custom/charged-burst": custom_charged_burst,
   "custom/chill-snow": custom_chill_snow,
   "custom/dark-star-pull": custom_dark_star_pull,
+  "custom/demo-sword-charge": custom_demo_sword_charge,
   "custom/door-open-motes": custom_door_open_motes,
   "custom/door-seal-lock": custom_door_seal_lock,
   "custom/door-seal-locked": custom_door_seal_locked,
   "custom/door-seal-unlock": custom_door_seal_unlock,
   "custom/door-torch-glow": custom_door_torch_glow,
   "custom/element-proc-impact": custom_element_proc_impact,
+  "custom/elite-book-heavy-slam": custom_elite_book_heavy_slam,
+  "custom/elite-book-rune-ring": custom_elite_book_rune_ring,
+  "custom/elite-bulwark-quake": custom_elite_bulwark_quake,
+  "custom/elite-candle-flame-burst": custom_elite_candle_flame_burst,
+  "custom/elite-candle-wax-muzzle": custom_elite_candle_wax_muzzle,
+  "custom/elite-crystal-repulse-ring": custom_elite_crystal_repulse_ring,
+  "custom/elite-crystal-starline": custom_elite_crystal_starline,
+  "custom/elite-ghost-blink": custom_elite_ghost_blink,
+  "custom/elite-ghost-wisp-muzzle": custom_elite_ghost_wisp_muzzle,
+  "custom/elite-lantern-summon-circle": custom_elite_lantern_summon_circle,
+  "custom/elite-lantern-ward-muzzle": custom_elite_lantern_ward_muzzle,
+  "custom/elite-skeleton-cleave": custom_elite_skeleton_cleave,
+  "custom/elite-slime-splatter": custom_elite_slime_splatter,
+  "custom/elite-suppressor-burst": custom_elite_suppressor_burst,
   "custom/enemy-barrage-orb": custom_enemy_barrage_orb,
   "custom/ghost": custom_ghost,
   "custom/ghost-die": custom_ghost_die,
   "custom/ghost-hit": custom_ghost_hit,
   "custom/ghost-walk": custom_ghost_walk,
+  "custom/hazard-explosion-burst": custom_hazard_explosion_burst,
+  "custom/hazard-freeze-burst": custom_hazard_freeze_burst,
+  "custom/hazard-poison-burst": custom_hazard_poison_burst,
+  "custom/hazard-poison-cloud": custom_hazard_poison_cloud,
+  "custom/hazard-warning-explosion": custom_hazard_warning_explosion,
+  "custom/hazard-warning-freeze": custom_hazard_warning_freeze,
+  "custom/hazard-warning-poison": custom_hazard_warning_poison,
   "custom/hurt-hit-24": custom_hurt_hit_24,
-  "custom/absolute-zero": custom_absolute_zero,
   "custom/ice-block-16": custom_ice_block_16,
   "custom/ice-block-32": custom_ice_block_32,
   "custom/ice-disc": custom_ice_disc,
@@ -619,6 +652,12 @@ export const effects = {
   "custom/item-idle-beacon-24": custom_item_idle_beacon_24,
   "custom/item-idle-orbit-40": custom_item_idle_orbit_40,
   "custom/item-idle-ring-32": custom_item_idle_ring_32,
+  "custom/lantern-summoner-cast": custom_lantern_summoner_cast,
+  "custom/lantern-summoner-die": custom_lantern_summoner_die,
+  "custom/lantern-summoner-hit": custom_lantern_summoner_hit,
+  "custom/lantern-summoner-idle": custom_lantern_summoner_idle,
+  "custom/lantern-summoner-release": custom_lantern_summoner_release,
+  "custom/lantern-summoner-walk": custom_lantern_summoner_walk,
   "custom/laser-impact": custom_laser_impact,
   "custom/laser-source": custom_laser_source,
   "custom/library-eyeball-charge": custom_library_eyeball_charge,
@@ -631,31 +670,10 @@ export const effects = {
   "custom/rank-up": custom_rank_up,
   "custom/reward-gain": custom_reward_gain,
   "custom/topdown-fire-burst": custom_topdown_fire_burst,
-  "custom/demo-sword-charge": custom_demo_sword_charge,
   "custom/wand-charge-thrust": custom_wand_charge_thrust,
   "custom/wand-core-dissipate": custom_wand_core_dissipate,
   "custom/wand-core-flight": custom_wand_core_flight,
   "custom/wand-muzzle": custom_wand_muzzle,
   "custom/wand-perfect-thrust": custom_wand_perfect_thrust,
   "custom/wisp-fire-16": custom_wisp_fire_16,
-  "custom/elite-candle-flame-burst": custom_elite_candle_flame_burst,
-  "custom/elite-candle-wax-muzzle": custom_elite_candle_wax_muzzle,
-  "custom/elite-book-heavy-slam": custom_elite_book_heavy_slam,
-  "custom/elite-crystal-starline": custom_elite_crystal_starline,
-  "custom/elite-crystal-repulse-ring": custom_elite_crystal_repulse_ring,
-  "custom/elite-ghost-blink": custom_elite_ghost_blink,
-  "custom/elite-ghost-wisp-muzzle": custom_elite_ghost_wisp_muzzle,
-  "custom/elite-slime-splatter": custom_elite_slime_splatter,
-  "custom/elite-bulwark-quake": custom_elite_bulwark_quake,
-  "custom/elite-book-rune-ring": custom_elite_book_rune_ring,
-  "custom/elite-suppressor-burst": custom_elite_suppressor_burst,
-  "custom/elite-skeleton-cleave": custom_elite_skeleton_cleave,
-  "custom/lantern-summoner-idle": custom_lantern_summoner_idle,
-  "custom/lantern-summoner-walk": custom_lantern_summoner_walk,
-  "custom/lantern-summoner-cast": custom_lantern_summoner_cast,
-  "custom/lantern-summoner-release": custom_lantern_summoner_release,
-  "custom/lantern-summoner-hit": custom_lantern_summoner_hit,
-  "custom/lantern-summoner-die": custom_lantern_summoner_die,
-  "custom/elite-lantern-summon-circle": custom_elite_lantern_summon_circle,
-  "custom/elite-lantern-ward-muzzle": custom_elite_lantern_ward_muzzle,
 };

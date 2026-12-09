@@ -4,7 +4,7 @@
 
 # pixelfx.
 
-**<!-- count -->293<!-- /count --> pixel art effects and animations, every one a small piece of code.** Fire,
+**<!-- count -->336<!-- /count --> pixel art effects and animations, every one a small piece of code.** Fire,
 explosions, magic, weather, UI, pickups, critters and more. Play them live, recolor and mirror them, drop them into
 a browser game, or export sprite sheets for any engine. Plus a Claude Code skill that makes new ones the way a
 picky pixel artist would: draft, render, look, refine.
@@ -47,7 +47,7 @@ the idea at library scale, with a skill to keep going.
 | **pickups** | 12 | chest open, coin spin, collect burst, crystal shard, gem spin, heart pickup… |
 | **transitions** | 10 | blinds, burn away, crt off, diamond wipe, glitch wipe, iris… |
 | **critters** | 12 | bat, bird, butterfly, eyeball, fish school, flying skull… |
-| **custom** | 48 | 弧形挥击, 区域压制爆炸, 区域压制落光, barrage muzzle, burning buff, burning element… |
+| **custom** | 91 | 绝对零度, 不稳定魔药瓶墨爆, 弧形挥击, 区域压制爆炸, 区域压制落光, 占星水晶蓄力… |
 <!-- /catalog -->
 
 Every effect is a file in `src/fx/<category>/<name>.js`. The [catalog](docs/CATALOG.md) lists them all.

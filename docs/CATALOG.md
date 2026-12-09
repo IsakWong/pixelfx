@@ -1,6 +1,6 @@
 # Catalog
 
-293 effects in 22 categories. Every one is a file in
+336 effects in 22 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## moves
@@ -401,22 +401,55 @@ JASA 本地定制：项目尺寸的冰封、纯光效等.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
+| 绝对零度 | `custom/absolute-zero` | one-shot 0.7s | 112×112 | 冷白冰爆，外扩霜环与径向碎晶。 |
+| 不稳定魔药瓶墨爆 | `custom/aether-potion-burst` | one-shot 1.07s | 112×120 | 白金瓶口炸开，紫墨和碎玻璃起落，一圈破碎冲击波扫过地面，留下短暂墨渍。 |
 | 弧形挥击 | `custom/arc-swipe` | one-shot 0.34s | 56×56 | 横向弧形刀光扫过身前扇面，末端甩出几粒余火。 |
 | 区域压制爆炸 | `custom/artillery-blast` | one-shot 0.55s | 80×68 | 落点闪白，红橙火团向上迸开，冲击波贴地扫到判定边缘。 |
 | 区域压制落光 | `custom/artillery-warning` | one-shot 1.21s | 36×88 | 暗红碎光从高处汇成逐渐发亮的光核，压紧后坠向锁定点。 |
+| 占星水晶蓄力 | `custom/astrology-crystal-charge` | one-shot 1.2s | 32×40 | 蓝白光屑绕悬浮晶体向内收束，蓄满时晶面亮起星芒。 |
+| 占星水晶落点晶裂 | `custom/astrology-crystal-impact` | one-shot 0.36s | 80×64 | 蓝白闪光落地，尖晶从中心弹起，薄薄的碎光环沿地面掠开。 |
 | Barrage muzzle | `custom/barrage-muzzle` | one-shot 0.2s | 48×48 | An enemy barrage shot: a violet core flares at the muzzle, a ring snaps out and energy motes spray along the aim. |
+| Boss 迪斯科聚光灯 | `custom/boss-disco-spotlight` | loop 1.6s | 128×128 | 贴地迪斯科安全区：四拍轮转霓虹棋盘舞池格、旋转虚线边界环、舞台光束与闪烁星芒。 |
+| Boss 迪斯科预告圈 | `custom/boss-disco-telegraph` | loop 0.8s | 128×128 | 即将亮起的迪斯科安全区预告：旋转青金虚线边框、向内收缩波纹与中心定位准星。 |
+| 燃烧火苗 | `custom/burn-flame-4` | loop 0.83s | 8×8 | 原生四像素宽的循环火苗，用于燃烧附着粒子。 |
 | Burning buff | `custom/burning-buff` | loop 1.2s | 48×64 | A sustained burning buff: flame tongues lick up a 24x38 body from feet to head, with a warm ground glow, rising embers, thin smoke and a flare every 0.6 s. |
 | Burning element | `custom/burning-element` | loop 0.8s | 16×24 | A single looping flame element on a transparent background, bottom-center aligned: a wide base, a licking tip, white-hot core and dark red rim, for Unity particle sheets. |
+| Rending shockwave | `custom/charged-burst` | one-shot 0.5s | 120×80 | A warm flash rips outward along a ground ellipse and leaves a broken silver-blue wake. |
 | Chill snow | `custom/chill-snow` | loop 2s | 48×64 | Slow debuff: fine snow drifts down through the body and melts at the feet, a thin frost ring breathing on the floor and the odd flake twinkling. |
 | 暗星黑洞牵引 | `custom/dark-star-pull` | loop 1.6s | 132×132 | 贴地的暗紫圆环标记牵引边界，亮紫像素流一束束卷向黑洞中心。 |
+| 短剑聚光蓄力 | `custom/demo-sword-charge` | loop 0.6s | 24×12 | 四道短火星沿剑刃向前聚拢，在刃尖留下短促闪光。 |
 | 门洞开启微光 | `custom/door-open-motes` | loop 3.2s | 40×48 | Sparse gold motes drifting upward inside an open doorway, with a restrained violet threshold glow. |
+| 走廊门封印 · 锁定 | `custom/door-seal-lock` | one-shot 0.38s | 42×42 | 两枚赤红符文向门缝收拢，白色芯光一闪后接入常驻封印。 |
+| 走廊门封印 · 持续 | `custom/door-seal-locked` | loop 1.5s | 42×42 | 赤色封印贴在门缝，芯光缓慢脉动，两侧符文保持清晰。 |
+| 走廊门封印 · 解锁 | `custom/door-seal-unlock` | one-shot 0.5s | 42×42 | 门缝闪出金色裂光，两枚符文分开，沿门扇散成金色余烬。 |
 | 门边火把泛光 | `custom/door-torch-glow` | loop 3.2s | 32×32 | A small, low-opacity warm halo for the doorway torches. |
 | 属性追击命中 | `custom/element-proc-impact` | one-shot 0.35s | 32×32 | 追击弹落点瞬间闪白，淡金光环向外炸开，碎光在 0.35 秒内消散。 |
+| 魔法书合书重拍 | `custom/elite-book-heavy-slam` | one-shot 0.34s | 64×56 | 宽幅矩形冲击波向前拍出，羊皮书页与黄铜火花四散飞溅。 |
+| 范围弹幕符文星阵 | `custom/elite-book-rune-ring` | one-shot 0.44s | 72×64 | 紫金双层旋转魔法阵光轮，双环错位星阵与旋页螺旋释放时的核心法阵。 |
+| 禁书锁镇封震地 | `custom/elite-bulwark-quake` | one-shot 0.4s | 72×56 | 厚重黄铜冲击环沿地面荡开，深灰碎石弹起并溅出金光。 |
+| 活蜡烛交错燃焰 | `custom/elite-candle-flame-burst` | one-shot 0.3s | 48×48 | 暖金橙火焰呈扇面喷涌，外缘甩出细碎火星，适合交错双扇枪口爆发。 |
+| 活蜡烛热蜡喷口 | `custom/elite-candle-wax-muzzle` | one-shot 0.22s | 40×40 | 滚烫橙金熔蜡短促溅射，适合热蜡连射逐发口效。 |
+| 占星水晶星环斥力 | `custom/elite-crystal-repulse-ring` | one-shot 0.4s | 72×56 | 贴身防卫展开的六芒星晶斥力环，青白冷光向外推开。 |
+| 占星水晶星轨爆裂 | `custom/elite-crystal-starline` | one-shot 0.36s | 64×56 | 青白十字星芒沿地面爆开，伴随星尘碎晶与冷蓝冲击环。 |
+| 布单幽灵鬼影闪现 | `custom/elite-ghost-blink` | one-shot 0.36s | 56×56 | 冷青幽蓝魂雾向中心收束再炸散，带出数缕浮升鬼火。 |
+| 布单幽灵幽冥吐息 | `custom/elite-ghost-wisp-muzzle` | one-shot 0.24s | 40×40 | 冷青鬼火口焰短促爆开，适合幽冥三连镖与幽幕横波发射反馈。 |
+| 唤灵提灯·召唤阵爆发 | `custom/elite-lantern-summon-circle` | one-shot 0.44s | 64×56 | 紫青双色地面符文阵骤然展开，中心升起青白灵火光柱召唤友军。 |
+| 唤灵提灯·护身灯火 | `custom/elite-lantern-ward-muzzle` | one-shot 0.26s | 44×44 | 紫青灵火扇形口焰爆发，用于提灯飘撤后的三发护身弹。 |
+| 亡灵骷髅回身骨斩 | `custom/elite-skeleton-cleave` | one-shot 0.3s | 64×72 | 160度惨白骨刃宽弧斩击，刃尾拉出幽红骨火火星。 |
+| 分裂精英粘液爆溅 | `custom/elite-slime-splatter` | one-shot 0.34s | 56×48 | 暗红粘稠液滴与泡泡四散溅射，带出浓稠水花波纹。 |
+| 持续压制重炮齐射 | `custom/elite-suppressor-burst` | one-shot 0.34s | 56×48 | 橙红高压炮口震荡与冲环，用于封路弹墙齐射与近防迫击爆点。 |
 | 敌人弹幕 · 红色圆弹 | `custom/enemy-barrage-orb` | loop 0.5s | 16×16 | 固定的朱红圆芯，两道长短不同的弧光沿弹芯转动。 |
 | Ghost · Idle | `custom/ghost` | loop 2.4s | 32×32 | 16 PPU 的布单幽灵。圆顶轻轻浮动，两只眼睛张望、眨动，波浪形裙摆拖在身后，落下几点微光。 |
 | Ghost · Die | `custom/ghost-die` | one-shot 1s | 32×32 | 幽灵悬停一瞬后落地摊开，空布褶收拢消失，最后几点灵光向上飘散。 |
 | Ghost · Hit | `custom/ghost-hit` | one-shot 0.33s | 32×32 | 右侧命中，布身短促亮起并向左折回，裙摆回弹后接回待机。 |
 | Ghost · Walk | `custom/ghost-walk` | loop 0.75s | 32×32 | 幽灵向右探身滑行，下摆慢半拍向后翻卷，身后留下一串短短的微光。原地循环，可镜像向左。 |
+| 危险物·爆炸桶引爆 | `custom/hazard-explosion-burst` | one-shot 0.54s | 84×84 | 白热星芒闪核起爆，锯齿冲击波扫至 2.5 格判定边缘，多瓣火球翻涌并冷却为暗灰滚烟与飞散火星。 |
+| 危险物·冷冻罐冰爆 | `custom/hazard-freeze-burst` | one-shot 0.56s | 68×68 | 中心六芒雪星闪爆，六向锐利冰棱突刺并伴随六边形冰霜冲击波扩至 2.0 格边界，尾段碎冰与雪屑飘散。 |
+| 危险物·毒气木桶爆裂 | `custom/hazard-poison-burst` | one-shot 0.5s | 76×76 | 酸绿毒核炸裂，鼓胀毒泡爆破化作中空气环，紫绿毒液滴向四周泼溅，无缝衔接地表毒雾。 |
+| 危险物·毒气持续雾 | `custom/hazard-poison-cloud` | loop 1.6s | 100×100 | 贴地翻涌的 3.0 格范围毒雾（无缝循环）：逐团立体受光的半透绿紫毒云、清晰有机边界、间歇鼓泡与飘浮孢子。 |
+| 危险物·爆炸预警环 | `custom/hazard-warning-explosion` | loop 0.35s | 84×84 | 爆炸桶引爆前贴地范围预警环（2.5 格精确半径，红橙脉冲，无缝循环）。 |
+| 危险物·冰冻预警环 | `custom/hazard-warning-freeze` | loop 0.35s | 68×68 | 冷冻罐引爆前贴地范围预警环（2.0 格精确半径，冰蓝脉冲，无缝循环）。 |
+| 危险物·毒雾预警环 | `custom/hazard-warning-poison` | loop 0.35s | 100×100 | 毒气爆炸木桶引爆前贴地范围预警环（3.0 格精确半径，毒绿脉冲，无缝循环）。 |
 | Hurt hit 24 | `custom/hurt-hit-24` | one-shot 0.45s | 24×24 | A compact hit landing on a character: a white cross flare over a diamond core, sparks thrown out, grit that falls and fades, all gone in 0.4s. |
 | Ice block 16 | `custom/ice-block-16` | one-shot 0.9s | 16×16 | A 16x16 block of ice forms, glints, cracks and shatters. No character, meant as a freeze overlay. |
 | Ice block 32 | `custom/ice-block-32` | one-shot 0.9s | 32×32 | A 32x32 block of ice forms, glints, cracks and shatters. No character, meant as a freeze overlay. |
@@ -435,17 +468,27 @@ JASA 本地定制：项目尺寸的冰封、纯光效等.
 | Item idle beacon | `custom/item-idle-beacon-24` | loop 2.4s | 24×40 | A thin light column tapering up from a dropped item, sparkles rising through it and a bright ring at the base. Loops; reads from across the room. |
 | Item idle orbit | `custom/item-idle-orbit-40` | loop 3s | 40×34 | A faint halo behind a dropped item with three motes circling it low to the floor, each winking as it passes. Loops. |
 | Item idle ring | `custom/item-idle-ring-32` | loop 2s | 32×26 | A small breathing ellipse of light on the floor around a dropped item, motes drifting up off its rim, a soft pool underneath. Loops. |
+| 唤灵提灯·召灵蓄势 | `custom/lantern-summoner-cast` | loop 0.8s | 32×36 | 提灯抬升悬停，灵火暴涨并浮现环绕紫青符光。 |
+| 唤灵提灯·死亡 | `custom/lantern-summoner-die` | one-shot 0.65s | 32×36 | 灵火炸散，黄铜灯框失力坠地碎裂。 |
+| 唤灵提灯·受击 | `custom/lantern-summoner-hit` | one-shot 0.32s | 32×36 | 提灯受击后仰亮闪并剧烈摇晃。 |
+| 唤灵提灯·待机 | `custom/lantern-summoner-idle` | loop 0.8s | 32×36 | 黄铜唤灵提灯轻盈悬浮，内部青紫灵火与符纸流苏随风摇曳。 |
+| 唤灵提灯·召灵释放 | `custom/lantern-summoner-release` | one-shot 0.45s | 32×36 | 提灯顿震并爆闪青白灵光，将召唤阵投向地面。 |
+| 唤灵提灯·飘行 | `custom/lantern-summoner-walk` | loop 0.6s | 32×36 | 提灯微向前倾飘行，符纸流苏顺气流后摆。 |
 | Laser impact | `custom/laser-impact` | loop 0.8s | 56×44 | A laser collision: a crisp white diamond in a short star of taper rays, a hot pulse of light, and a spray of sparks thrown back along the beam. |
 | Laser source | `custom/laser-source` | loop 0.8s | 32×32 | A looping laser origin: a white-hot core in a breathing star of taper rays, energy pulses running out along +X into the beam, sparks shed back from the source. |
-| Library Eyeball · Charge | `custom/library-eyeball-charge` | one-shot 1.25s | 48×48 | 巡书眼向右锁定，瞳孔逐渐缩紧，两道细光汇入虹膜，最后四分之一秒保持满蓄。 |
+| Library Eyeball · Charge | `custom/library-eyeball-charge` | one-shot 1.25s | 48×48 | 巡书眼向右锁定，瞳孔收紧，细光和光屑汇入虹膜，最后四分之一秒保持青白满蓄。 |
 | Library Eyeball · Die | `custom/library-eyeball-die` | one-shot 1s | 48×48 | 巡书眼缩瞳后加速坠落，落地压扁再回弹，两片纸屑分别翻落。第 24 帧消失。 |
 | Library Eyeball · Idle | `custom/library-eyeball-idle` | loop 1s | 48×48 | 巡书眼上下轻浮两像素，书签随身摆动，眼睑快速合上再舒展。24 帧循环。 |
+| Library Eyeball · Muzzle | `custom/library-eyeball-muzzle` | one-shot 0.17s | 24×16 | 从瞳孔迸出的青白短闪，外缘散成两三颗像素光屑。 |
+| Library Eyeball · Release | `custom/library-eyeball-release` | one-shot 0.25s | 48×48 | 虹膜在出弹瞬间闪白，眼球后缩，书签慢一拍甩动后收回。 |
 | Library Eyeball · Walk | `custom/library-eyeball-walk` | loop 0.75s | 48×48 | 巡书眼低身发力后向前滑，书签慢半拍甩出再收回。18 帧循环。 |
 | 魔法水晶 · Idle | `custom/magic-crystal-idle` | loop 2.4s | 32×40 | 一枚蓝晶悬在铜座上，缓慢起伏、微转，折光穿过晶心后在顶棱收成一颗星。 |
 | Rank up | `custom/rank-up` | one-shot 0.55s | 109×109 | A tier-up pop for a HUD letter: a white hero flash, a ring snapping outward, eight rays blooming then pulling back, gold sparkles flung wide and winking out. |
 | Reward gain | `custom/reward-gain` | one-shot 1.05s | 96×96 | Gold motes spiral in from every direction and gather into one bright orb at the chest; it flashes white, then shrinks and steps down the ramp to an ember. |
 | Top-down fire burst | `custom/topdown-fire-burst` | one-shot 1.25s | 128×128 | A 3/4 top-down fire explosion: white flash, a billowing fireball with a white-hot core and spiked rim, elliptical shock rings, sparks, smoke and a cooling scorch. |
+| 魔杖冲锋突刺 | `custom/wand-charge-thrust` | one-shot 0.3s | 74×30 | 蓝青色锋芒沿瞄准方向刺出，收束成细风线和短火星。 |
 | 杖芯投射物 · 消散 | `custom/wand-core-dissipate` | one-shot 0.21s | 32×32 | 光核散点、音符余波、冰晶碎片、电火花与暗星坍缩。 |
 | 杖芯投射物 · 飞行 | `custom/wand-core-flight` | loop 0.5s | 32×32 | 双股以太、和弦回响、翻转的冰晶、分岔电弧和引力旋臂。 |
 | Wand fire | `custom/wand-muzzle` | one-shot 0.24s | 48×48 | A wand's cast: the tip blooms with a white-gold core, two rune rings snap outward and motes drift along the aim. |
+| 魔杖完美突刺 | `custom/wand-perfect-thrust` | one-shot 0.4s | 74×30 | 完美闪避后的白金突刺，长四芒亮尖贯穿向外张开的金色冲击环。 |
 | Wisp fire 16 | `custom/wisp-fire-16` | loop 1.6s | 16×16 | A 16x16 fire wisp: a soul-flame core with a licking tail and rising embers, looping in place. |
