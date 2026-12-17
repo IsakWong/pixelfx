@@ -253,6 +253,10 @@ import * as custom_artillery_warning from "./custom/artillery-warning.js";
 import * as custom_astrology_crystal_charge from "./custom/astrology-crystal-charge.js";
 import * as custom_astrology_crystal_impact from "./custom/astrology-crystal-impact.js";
 import * as custom_barrage_muzzle from "./custom/barrage-muzzle.js";
+import * as custom_blizzard_aura from "./custom/blizzard-aura.js";
+import * as custom_blizzard_aura_die from "./custom/blizzard-aura-die.js";
+import * as custom_blizzard_aura_spawn from "./custom/blizzard-aura-spawn.js";
+import * as custom_blizzard_hail from "./custom/blizzard-hail.js";
 import * as custom_boss_disco_spotlight from "./custom/boss-disco-spotlight.js";
 import * as custom_boss_disco_telegraph from "./custom/boss-disco-telegraph.js";
 import * as custom_burn_flame_4 from "./custom/burn-flame-4.js";
@@ -283,6 +287,9 @@ import * as custom_elite_skeleton_cleave from "./custom/elite-skeleton-cleave.js
 import * as custom_elite_slime_splatter from "./custom/elite-slime-splatter.js";
 import * as custom_elite_suppressor_burst from "./custom/elite-suppressor-burst.js";
 import * as custom_enemy_barrage_orb from "./custom/enemy-barrage-orb.js";
+import * as custom_frost_lance from "./custom/frost-lance.js";
+import * as custom_frost_lance_die from "./custom/frost-lance-die.js";
+import * as custom_frost_lance_spawn from "./custom/frost-lance-spawn.js";
 import * as custom_ghost from "./custom/ghost.js";
 import * as custom_ghost_die from "./custom/ghost-die.js";
 import * as custom_ghost_hit from "./custom/ghost-hit.js";
@@ -301,6 +308,10 @@ import * as custom_ice_disc from "./custom/ice-disc.js";
 import * as custom_ice_pillar from "./custom/ice-pillar.js";
 import * as custom_ice_pillar_break from "./custom/ice-pillar-break.js";
 import * as custom_ice_pillar_rise from "./custom/ice-pillar-rise.js";
+import * as custom_ice_shard from "./custom/ice-shard.js";
+import * as custom_ice_shard_die from "./custom/ice-shard-die.js";
+import * as custom_ice_shard_spawn from "./custom/ice-shard-spawn.js";
+import * as custom_ice_shatter_cone from "./custom/ice-shatter-cone.js";
 import * as custom_icon_charge_cross from "./custom/icon-charge-cross.js";
 import * as custom_icon_charge_ready from "./custom/icon-charge-ready.js";
 import * as custom_imp_barrage_warning from "./custom/imp-barrage-warning.js";
@@ -593,6 +604,10 @@ export const effects = {
   "custom/astrology-crystal-charge": custom_astrology_crystal_charge,
   "custom/astrology-crystal-impact": custom_astrology_crystal_impact,
   "custom/barrage-muzzle": custom_barrage_muzzle,
+  "custom/blizzard-aura": custom_blizzard_aura,
+  "custom/blizzard-aura-die": custom_blizzard_aura_die,
+  "custom/blizzard-aura-spawn": custom_blizzard_aura_spawn,
+  "custom/blizzard-hail": custom_blizzard_hail,
   "custom/boss-disco-spotlight": custom_boss_disco_spotlight,
   "custom/boss-disco-telegraph": custom_boss_disco_telegraph,
   "custom/burn-flame-4": custom_burn_flame_4,
@@ -623,6 +638,9 @@ export const effects = {
   "custom/elite-slime-splatter": custom_elite_slime_splatter,
   "custom/elite-suppressor-burst": custom_elite_suppressor_burst,
   "custom/enemy-barrage-orb": custom_enemy_barrage_orb,
+  "custom/frost-lance": custom_frost_lance,
+  "custom/frost-lance-die": custom_frost_lance_die,
+  "custom/frost-lance-spawn": custom_frost_lance_spawn,
   "custom/ghost": custom_ghost,
   "custom/ghost-die": custom_ghost_die,
   "custom/ghost-hit": custom_ghost_hit,
@@ -641,6 +659,10 @@ export const effects = {
   "custom/ice-pillar": custom_ice_pillar,
   "custom/ice-pillar-break": custom_ice_pillar_break,
   "custom/ice-pillar-rise": custom_ice_pillar_rise,
+  "custom/ice-shard": custom_ice_shard,
+  "custom/ice-shard-die": custom_ice_shard_die,
+  "custom/ice-shard-spawn": custom_ice_shard_spawn,
+  "custom/ice-shatter-cone": custom_ice_shatter_cone,
   "custom/icon-charge-cross": custom_icon_charge_cross,
   "custom/icon-charge-ready": custom_icon_charge_ready,
   "custom/imp-barrage-warning": custom_imp_barrage_warning,

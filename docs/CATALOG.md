@@ -1,6 +1,6 @@
 # Catalog
 
-336 effects in 22 categories. Every one is a file in
+347 effects in 22 categories. Every one is a file in
 `src/fx/<category>/<name>.js`; render any of them with `node tools/render.mjs <id> --gif`.
 
 ## moves
@@ -409,6 +409,10 @@ JASA 本地定制：项目尺寸的冰封、纯光效等.
 | 占星水晶蓄力 | `custom/astrology-crystal-charge` | one-shot 1.2s | 32×40 | 蓝白光屑绕悬浮晶体向内收束，蓄满时晶面亮起星芒。 |
 | 占星水晶落点晶裂 | `custom/astrology-crystal-impact` | one-shot 0.36s | 80×64 | 蓝白闪光落地，尖晶从中心弹起，薄薄的碎光环沿地面掠开。 |
 | Barrage muzzle | `custom/barrage-muzzle` | one-shot 0.2s | 48×48 | An enemy barrage shot: a violet core flares at the muzzle, a ring snaps out and energy motes spray along the aim. |
+| 移动暴风雪 · 持续 | `custom/blizzard-aura` | loop 1.2s | 144×144 | 俯视角随身移动暴风雪 Idle：外圈宽锐冰蓝旋转风带与冰菱刻度，中环高速切线风丝与稀疏雪晶，中心通透不遮弹幕。 |
+| 移动暴风雪 · 消散 | `custom/blizzard-aura-die` | one-shot 0.36s | 144×144 | 移动暴风雪 Die：承接风眼边界，风带向外甩散拉细、冰菱与雪晶飘离融化归零。 |
+| 移动暴风雪 · 起风 | `custom/blizzard-aura-spawn` | one-shot 0.3s | 144×144 | 移动暴风雪 Spawn：中心冷白星闪向外高速旋张出 6 道冰蓝风带与冰菱刻度，末帧无缝衔接风眼循环。 |
+| 落雹重冰锥 | `custom/blizzard-hail` | one-shot 0.48s | 80×96 | 暴风雪必暴重冰雹：微斜像素多面体冰锥高速破空砸地，冷白闪击后迸起冰刺簇、贴地锐环与弹散冰块。 |
 | Boss 迪斯科聚光灯 | `custom/boss-disco-spotlight` | loop 1.6s | 128×128 | 贴地迪斯科安全区：四拍轮转霓虹棋盘舞池格、旋转虚线边界环、舞台光束与闪烁星芒。 |
 | Boss 迪斯科预告圈 | `custom/boss-disco-telegraph` | loop 0.8s | 128×128 | 即将亮起的迪斯科安全区预告：旋转青金虚线边框、向内收缩波纹与中心定位准星。 |
 | 燃烧火苗 | `custom/burn-flame-4` | loop 0.83s | 8×8 | 原生四像素宽的循环火苗，用于燃烧附着粒子。 |
@@ -439,6 +443,9 @@ JASA 本地定制：项目尺寸的冰封、纯光效等.
 | 分裂精英粘液爆溅 | `custom/elite-slime-splatter` | one-shot 0.34s | 56×48 | 暗红粘稠液滴与泡泡四散溅射，带出浓稠水花波纹。 |
 | 持续压制重炮齐射 | `custom/elite-suppressor-burst` | one-shot 0.34s | 56×48 | 橙红高压炮口震荡与冲环，用于封路弹墙齐射与近防迫击爆点。 |
 | 敌人弹幕 · 红色圆弹 | `custom/enemy-barrage-orb` | loop 0.5s | 16×16 | 固定的朱红圆芯，两道长短不同的弧光沿弹芯转动。 |
+| 霜心冰枪 · 飞行 | `custom/frost-lance` | loop 0.4s | 64×32 | 霜心穿透冰枪飞行 Idle：对称后掠双翼冰枪高速前冲，脊线冷白流光疾扫，翼尖持续剥离细霜刺与尾流。 |
+| 霜心冰枪 · 消散 | `custom/frost-lance-die` | one-shot 0.24s | 64×32 | 霜心穿透冰枪消散 Die：撞击瞬间纯白棱闪，双翼冰枪原位崩解为 8 枚碎冰片飞散融化。 |
+| 霜心冰枪 · 出现 | `custom/frost-lance-spawn` | one-shot 0.17s | 64×32 | 霜心穿透冰枪出膛 Spawn：垂直冰晶冲击环与冷白星闪，双翼冰枪迅速拉伸凝结，末帧无缝衔接飞行循环。 |
 | Ghost · Idle | `custom/ghost` | loop 2.4s | 32×32 | 16 PPU 的布单幽灵。圆顶轻轻浮动，两只眼睛张望、眨动，波浪形裙摆拖在身后，落下几点微光。 |
 | Ghost · Die | `custom/ghost-die` | one-shot 1s | 32×32 | 幽灵悬停一瞬后落地摊开，空布褶收拢消失，最后几点灵光向上飘散。 |
 | Ghost · Hit | `custom/ghost-hit` | one-shot 0.33s | 32×32 | 右侧命中，布身短促亮起并向左折回，裙摆回弹后接回待机。 |
@@ -457,6 +464,10 @@ JASA 本地定制：项目尺寸的冰封、纯光效等.
 | Ice pillar | `custom/ice-pillar` | loop 2s | 48×48 | A tapered pillar of faceted ice sealing the lower body: translucent facets with a bright rim and core ridge, a narrow highlight sweeping up, frost glints and icicles at the base. |
 | Ice pillar break | `custom/ice-pillar-break` | one-shot 0.9s | 76×64 | The frozen pillar shatters: a white hero frame, faceted shards flung out and tumbling to the floor, cold vapour and snow, a frost ring spreading on the ground. |
 | Ice pillar rise | `custom/ice-pillar-rise` | one-shot 0.42s | 48×48 | The pillar erupts from the floor: a frost ring bursts, faceted ice crystallises upward with a bright growing edge, splinters fly off, and it settles into the full frozen shape. |
+| 碎冰冰屑 · 飞行 | `custom/ice-shard` | loop 0.3s | 40×24 | 碎冰穿透冰屑飞行 Idle：对称棱形锋利冰刃高速穿行，带青蓝速度尾针与向后剥离的微霜粒。 |
+| 碎冰冰屑 · 消散 | `custom/ice-shard-die` | one-shot 0.2s | 40×24 | 碎冰穿透冰屑消散 Die：撞击瞬间冷白十字闪，冰刃崩解为 5 枚微冰渣散开融化。 |
+| 碎冰冰屑 · 出现 | `custom/ice-shard-spawn` | one-shot 0.13s | 40×24 | 碎冰穿透冰屑 Spawn：冷白八角脆裂星闪中迅速凝出对称棱形冰刃，末帧无缝衔接飞行循环。 |
+| 满层碎冰扇形爆发 | `custom/ice-shatter-cone` | one-shot 0.38s | 112×88 | 满层冰霜暴击碎裂：命中点锋利八角冰晶棱爆，朝右侧扇形疾射 5 枚长尾穿透冰刃与清脆碎晶。 |
 | Icon charge cross | `custom/icon-charge-cross` | one-shot 0.34s | 64×64 | A HUD icon charge pop: a white core swells, four arms shoot out as a bright cross, a ring rolls past, then the afterglow contracts and fades. |
 | Icon charge ready | `custom/icon-charge-ready` | one-shot 0.6s | 80×80 | A HUD icon frame lights up in arcane blue: corner brackets snap on, the rim burns white-hot, an outer ring expands past the edge, sparks fly off, then the afterglow cools away. |
 | Imp barrage warning | `custom/imp-barrage-warning` | loop 1.2s | 48×24 | Three ember chevrons light up in order at the root of a directional telegraph. |
