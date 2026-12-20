@@ -262,6 +262,7 @@ import * as custom_boss_disco_telegraph from "./custom/boss-disco-telegraph.js";
 import * as custom_burn_flame_4 from "./custom/burn-flame-4.js";
 import * as custom_burning_buff from "./custom/burning-buff.js";
 import * as custom_burning_element from "./custom/burning-element.js";
+import * as custom_camp_clover_fountain from "./custom/camp-clover-fountain.js";
 import * as custom_charged_burst from "./custom/charged-burst.js";
 import * as custom_chill_snow from "./custom/chill-snow.js";
 import * as custom_dark_star_pull from "./custom/dark-star-pull.js";
@@ -338,6 +339,8 @@ import * as custom_library_eyeball_muzzle from "./custom/library-eyeball-muzzle.
 import * as custom_library_eyeball_release from "./custom/library-eyeball-release.js";
 import * as custom_library_eyeball_walk from "./custom/library-eyeball-walk.js";
 import * as custom_magic_crystal_idle from "./custom/magic-crystal-idle.js";
+import * as custom_star_bolt from "./custom/star-bolt.js";
+import * as custom_star_bolt_hit from "./custom/star-bolt-hit.js";
 import * as custom_rank_up from "./custom/rank-up.js";
 import * as custom_reward_gain from "./custom/reward-gain.js";
 import * as custom_topdown_fire_burst from "./custom/topdown-fire-burst.js";
@@ -613,6 +616,7 @@ export const effects = {
   "custom/burn-flame-4": custom_burn_flame_4,
   "custom/burning-buff": custom_burning_buff,
   "custom/burning-element": custom_burning_element,
+  "custom/camp-clover-fountain": custom_camp_clover_fountain,
   "custom/charged-burst": custom_charged_burst,
   "custom/chill-snow": custom_chill_snow,
   "custom/dark-star-pull": custom_dark_star_pull,
@@ -689,6 +693,8 @@ export const effects = {
   "custom/library-eyeball-release": custom_library_eyeball_release,
   "custom/library-eyeball-walk": custom_library_eyeball_walk,
   "custom/magic-crystal-idle": custom_magic_crystal_idle,
+  "custom/star-bolt": custom_star_bolt,
+  "custom/star-bolt-hit": custom_star_bolt_hit,
   "custom/rank-up": custom_rank_up,
   "custom/reward-gain": custom_reward_gain,
   "custom/topdown-fire-burst": custom_topdown_fire_burst,
