@@ -409,9 +409,9 @@ JASA 本地定制：项目尺寸的冰封、纯光效等.
 | 占星水晶蓄力 | `custom/astrology-crystal-charge` | one-shot 1.2s | 32×40 | 蓝白光屑绕悬浮晶体向内收束，蓄满时晶面亮起星芒。 |
 | 占星水晶落点晶裂 | `custom/astrology-crystal-impact` | one-shot 0.36s | 80×64 | 蓝白闪光落地，尖晶从中心弹起，薄薄的碎光环沿地面掠开。 |
 | Barrage muzzle | `custom/barrage-muzzle` | one-shot 0.2s | 48×48 | An enemy barrage shot: a violet core flares at the muzzle, a ring snaps out and energy motes spray along the aim. |
-| 移动暴风雪 · 持续 | `custom/blizzard-aura` | loop 1.2s | 144×144 | 俯视角随身移动暴风雪 Idle：外圈宽锐冰蓝旋转风带与冰菱刻度，中环高速切线风丝与稀疏雪晶，中心通透不遮弹幕。 |
-| 移动暴风雪 · 消散 | `custom/blizzard-aura-die` | one-shot 0.36s | 144×144 | 移动暴风雪 Die：承接风眼边界，风带向外甩散拉细、冰菱与雪晶飘离融化归零。 |
-| 移动暴风雪 · 起风 | `custom/blizzard-aura-spawn` | one-shot 0.3s | 144×144 | 移动暴风雪 Spawn：中心冷白星闪向外高速旋张出 6 道冰蓝风带与冰菱刻度，末帧无缝衔接风眼循环。 |
+| 移动暴风雪 · 持续 | `custom/blizzard-aura` | loop 2.4s | 144×144 | 风沿内的冰纹从地面裂开，冰簇大小交替迸发，碎晶贴地扩散，风眼中心留空。 |
+| 移动暴风雪 · 消散 | `custom/blizzard-aura-die` | one-shot 0.4s | 144×144 | 地面冰爆停止，冰蓝风沿向外散开并淡去。 |
+| 移动暴风雪 · 起风 | `custom/blizzard-aura-spawn` | one-shot 0.33s | 144×144 | 贴地风弧向外展开，首簇冰棱从圈内地面迸出，衔接持续冰爆。 |
 | 落雹重冰锥 | `custom/blizzard-hail` | one-shot 0.48s | 80×96 | 暴风雪必暴重冰雹：微斜像素多面体冰锥高速破空砸地，冷白闪击后迸起冰刺簇、贴地锐环与弹散冰块。 |
 | Boss 迪斯科聚光灯 | `custom/boss-disco-spotlight` | loop 1.6s | 128×128 | 贴地迪斯科安全区：四拍轮转霓虹棋盘舞池格、旋转虚线边界环、舞台光束与闪烁星芒。 |
 | Boss 迪斯科预告圈 | `custom/boss-disco-telegraph` | loop 0.8s | 128×128 | 即将亮起的迪斯科安全区预告：旋转青金虚线边框、向内收缩波纹与中心定位准星。 |
